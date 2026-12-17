@@ -17,19 +17,18 @@ export const MethodologyView: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <section className="bg-white border border-slate-200 rounded-xl p-5">
           <p className="text-xs text-slate-500">Цільова аудиторія</p>
-          <h3 className="text-base font-semibold text-slate-900 mt-1">9–11 класи та І курс коледжу</h3>
+          <h3 className="text-base font-semibold text-slate-900 mt-1">Студенти коледжу</h3>
           <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-            Розроблено відповідно до чинних навчальних програм МОН України з хімії (НУШ) та курсу загальної й
-            неорганічної хімії для фахової передвищої освіти.
+            Навчальний практикум із загальної та неорганічної хімії для студентів закладів фахової передвищої освіти.
           </p>
         </section>
 
         <section className="bg-white border border-slate-200 rounded-xl p-5">
           <p className="text-xs text-slate-500">Рекомендований формат</p>
-          <h3 className="text-base font-semibold text-slate-900 mt-1">25–35 хв · Урок або практикум</h3>
+          <h3 className="text-base font-semibold text-slate-900 mt-1">25–35 хв · Лабораторний практикум</h3>
           <p className="text-sm text-slate-600 mt-2 leading-relaxed">
             Ефективний як віртуальний допуск перед реальним лабораторним практикумом, дистанційне узагальнювальне заняття
-            або інтерактивна підготовка до НМТ.
+            або самостійна підготовка до лабораторної роботи.
           </p>
         </section>
 
