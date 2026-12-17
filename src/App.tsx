@@ -354,7 +354,7 @@ export default function App() {
             <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-white border border-slate-200 rounded-xl p-5">
               <div>
                 <div className="text-xs text-slate-500">Практикум для студентів коледжу</div>
-                <div className="text-base font-semibold text-slate-900 mt-1">Загальна та неорганічна хімія</div>
+                <div className="text-base font-semibold text-slate-900 mt-1">Природничі науки (Хімія)</div>
               </div>
               <div>
                 <div className="text-xs text-slate-500">Тривалість практикуму</div>
