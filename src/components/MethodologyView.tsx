@@ -6,7 +6,7 @@ export const MethodologyView: React.FC = () => {
     <div className="space-y-6">
       <div className="pb-5 border-b border-slate-200">
         <p className="text-xs text-slate-500">
-          Порядок роботи та критерії оцінювання · Chemistry Learning Hub (Learn4Life-UA)
+          Порядок роботи та критерії оцінювання · Chemistry Learning Hub
         </p>
         <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 mt-1">
           Методика проходження лабораторного квесту

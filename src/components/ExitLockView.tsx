@@ -99,13 +99,13 @@ export const ExitLockView: React.FC<ExitLockProps> = ({
             <div>
               <div className="flex items-center gap-2 text-emerald-700 text-xs font-semibold">
                 <Unlock className="w-4 h-4" />
-                <span>Лабораторію № 407 розблоковано · Код {DOOR_CODE} підтверджено</span>
+                <span>Лабораторію № 4 розблоковано · Код {DOOR_CODE} підтверджено</span>
               </div>
               <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 mt-1.5">
                 Протокол виконання лабораторного квесту
               </h2>
               <p className="text-sm text-slate-600 mt-1">
-                Chemistry Learning Hub · Learn4Life-UA
+                Chemistry Learning Hub
               </p>
             </div>
 
@@ -246,14 +246,14 @@ export const ExitLockView: React.FC<ExitLockProps> = ({
               />
             ) : (
               <div className="w-full h-full flex items-center justify-center text-slate-500 text-sm">
-                Електронний замок виходу з лабораторії № 407
+                Електронний замок виходу з лабораторії № 4
               </div>
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/75 via-slate-900/20 to-transparent flex items-end p-5">
               <div className="text-white">
                 <p className="text-xs text-slate-200">Фінальний етап · Введення хімічного коду</p>
                 <h2 className="font-serif text-xl sm:text-2xl font-semibold mt-0.5">
-                  Електронний замок лабораторії № 407
+                  Електронний замок лабораторії № 4
                 </h2>
               </div>
             </div>

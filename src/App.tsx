@@ -290,9 +290,7 @@ export default function App() {
               <div className="quest-hero-copy lg:col-span-6 flex flex-col justify-between bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
                 <div className="space-y-4">
                   <div className="quest-eyebrow text-xs font-medium text-slate-500 flex flex-wrap items-center gap-2">
-                    <span>Learn4Life-UA</span>
-                    <span aria-hidden="true">·</span>
-                    <span>Лабораторія № 407</span>
+                    <span>Лабораторія № 4</span>
                     <span aria-hidden="true">·</span>
                     <span>5 експериментальних станцій</span>
                   </div>
@@ -344,7 +342,7 @@ export default function App() {
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center p-8 text-slate-500 text-sm">
-                    Аналітична хімічна лабораторія № 407 · Chemistry Learning Hub
+                    Аналітична хімічна лабораторія № 4 · Chemistry Learning Hub
                   </div>
                 )}
               </div>
@@ -649,7 +647,7 @@ export default function App() {
       <footer className="border-t border-slate-200 bg-white mt-12 no-print">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <span>
-            Chemistry Learning Hub · Інтерактивний лабораторний квест для Learn4Life-UA
+            Chemistry Learning Hub · Інтерактивний лабораторний квест
           </span>
           <a href="https://learn4life-ua.github.io/chemistry-learning-hub/" className="quest-footer-link hover:underline">До головного хабу</a>
           <a
