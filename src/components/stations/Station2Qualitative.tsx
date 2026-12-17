@@ -480,7 +480,7 @@ export const Station2Qualitative: React.FC<Station2Props> = ({
                         : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-white'
                     }`}
                   >
-                    {opt.formula}
+                    <span className="quest-equation">{opt.formula}</span>
                   </button>
                 ))}
               </div>

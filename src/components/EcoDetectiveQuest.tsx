@@ -1,3 +1,4 @@
+import { EquationNote } from './EquationNote';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -1098,7 +1099,7 @@ export const EcoDetectiveQuest: React.FC = () => {
                 {assignedSamples.map((key, idx) => (
                   <li key={idx}>
                     <strong>Проба {activeLetters[idx]}:</strong>{' '}
-                    <span className="font-mono text-xs">{ECO_SAMPLES_MODEL[key].equationNote}</span>
+                    <EquationNote note={ECO_SAMPLES_MODEL[key].equationNote} />
                   </li>
                 ))}
               </ul>
@@ -1272,10 +1273,11 @@ export const EcoDetectiveQuest: React.FC = () => {
                   title: 'Етап 3. Скорочені йонні рівняння',
                   content: (
                     <ul className="space-y-1.5 font-mono text-xs text-slate-800 list-disc list-inside">
-                      <li>Fe³⁺ + 3OH⁻ → Fe(OH)₃↓ ; Ba²⁺ + SO₄²⁻ → BaSO₄↓</li>
-                      <li>Cu²⁺ + 2OH⁻ → Cu(OH)₂↓ (для поглибленої справи)</li>
-                      <li>Ag⁺ + Cl⁻ → AgCl↓</li>
-                      <li>CO₃²⁻ + 2H⁺ → H₂O + CO₂↑</li>
+                      <li><div className="quest-equation">Fe³⁺ + 3OH⁻ → Fe(OH)₃↓</div></li>
+                      <li><div className="quest-equation">Ba²⁺ + SO₄²⁻ → BaSO₄↓</div></li>
+                      <li><div className="quest-equation">Cu²⁺ + 2OH⁻ → Cu(OH)₂↓ (для поглибленої справи)</div></li>
+                      <li><div className="quest-equation">Ag⁺ + Cl⁻ → AgCl↓</div></li>
+                      <li><div className="quest-equation">CO₃²⁻ + 2H⁺ → H₂O + CO₂↑</div></li>
                     </ul>
                   ),
                 },

@@ -1,3 +1,4 @@
+import { EquationNote } from './EquationNote';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -1031,7 +1032,7 @@ export const MetalCodeQuest: React.FC = () => {
                 {assignedMetals.map((key, idx) => (
                   <li key={idx}>
                     <strong>Зразок №{idx + 1}:</strong>{' '}
-                    <span className="font-mono text-xs">{METALS_MODEL[key].equationNote}</span>
+                    <EquationNote note={METALS_MODEL[key].equationNote} />
                     <div className="text-xs text-slate-500 pl-5 mt-0.5">{METALS_MODEL[key].physicalSummary}</div>
                   </li>
                 ))}
@@ -1104,11 +1105,11 @@ export const MetalCodeQuest: React.FC = () => {
                   title: 'Етап 3. Ключові рівняння реакцій',
                   body: (
                     <div className="space-y-1.5 font-mono text-xs text-slate-800 bg-slate-50 p-3 rounded-lg border border-slate-200">
-                      <div>Mg + 2H₂O (t°) → Mg(OH)₂↓ + H₂↑</div>
-                      <div>2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑</div>
-                      <div>Zn + 2NaOH + 2H₂O → Na₂[Zn(OH)₄] + H₂↑</div>
-                      <div>Fe + 2HCl → FeCl₂ (блідо-зелений) + H₂↑</div>
-                      <div>Fe + CuSO₄ → FeSO₄ (блідо-зелений) + Cu↓</div>
+                      <div className="quest-equation">Mg + 2H₂O (t°) → Mg(OH)₂↓ + H₂↑</div>
+                      <div className="quest-equation">2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑</div>
+                      <div className="quest-equation">Zn + 2NaOH + 2H₂O → Na₂[Zn(OH)₄] + H₂↑</div>
+                      <div className="quest-equation">Fe + 2HCl → FeCl₂ (блідо-зелений) + H₂↑</div>
+                      <div className="quest-equation">Fe + CuSO₄ → FeSO₄ (блідо-зелений) + Cu↓</div>
                     </div>
                   ),
                 },

@@ -102,11 +102,11 @@ export const LabNotebookView: React.FC<LabNotebookProps> = ({ progress, onJumpTo
                 <div className="sm:w-32 shrink-0 text-xs font-mono text-slate-500 tabular-nums">
                   {obs.timestamp} · Ст. {obs.stationId}
                 </div>
-                <div className="flex-1 space-y-1">
+                <div className="min-w-0 flex-1 space-y-1">
                   <h4 className="text-sm font-semibold text-slate-900">{obs.title}</h4>
                   <p className="text-xs text-slate-600 leading-relaxed">{obs.detail}</p>
                   {obs.equation && (
-                    <p className="font-mono text-xs text-sky-900 bg-sky-50/70 border border-sky-100 inline-block px-2 py-0.5 rounded">
+                    <p className="quest-equation font-mono text-xs text-sky-900 bg-sky-50/70 border border-sky-100 px-2 py-0.5 rounded">
                       {obs.equation}
                     </p>
                   )}

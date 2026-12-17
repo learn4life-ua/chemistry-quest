@@ -368,7 +368,7 @@ export const Station5Neutralization: React.FC<Station5Props> = ({
             </div>
 
             <p className="text-xs text-slate-600 leading-relaxed">
-              Рівняння нейтралізації: <span className="font-mono font-medium">Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑</span>
+              Рівняння нейтралізації: <span className="quest-equation font-mono font-medium">Na₂CO₃ + 2HCl → 2NaCl + H₂O + CO₂↑</span>
             </p>
           </section>
 

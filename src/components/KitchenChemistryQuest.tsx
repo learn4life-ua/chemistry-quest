@@ -1,3 +1,4 @@
+import { EquationNote } from './EquationNote';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
@@ -923,7 +924,7 @@ export const KitchenChemistryQuest: React.FC = () => {
                 {assignedPowders.map((key, idx) => (
                   <li key={idx}>
                     <strong>Банка №{idx + 1}:</strong>{' '}
-                    <span className="font-mono text-xs">{KITCHEN_POWDERS_MODEL[key].equationNote}</span>
+                    <EquationNote note={KITCHEN_POWDERS_MODEL[key].equationNote} />
                   </li>
                 ))}
               </ul>
@@ -995,11 +996,11 @@ export const KitchenChemistryQuest: React.FC = () => {
                   title: 'Етап 3. Рівняння хімічних реакцій',
                   body: (
                     <ul className="list-disc list-inside space-y-1.5 font-mono text-xs text-slate-800">
-                      <li>NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑</li>
-                      <li>C₆H₈O₇ + 3NaHCO₃ → Na₃C₆H₅O₇ + 3H₂O + 3CO₂↑</li>
+                      <li><div className="quest-equation">NaHCO₃ + CH₃COOH → CH₃COONa + H₂O + CO₂↑</div></li>
+                      <li><div className="quest-equation">C₆H₈O₇ + 3NaHCO₃ → Na₃C₆H₅O₇ + 3H₂O + 3CO₂↑</div></li>
                       <li>Крохмаль із розчином йоду дає темно-синє забарвлення. Це якісна ознака, а не стехіометричне рівняння.</li>
                       {difficulty === 'advanced' && (
-                        <li>CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + H₂O + CO₂↑</li>
+                        <li><div className="quest-equation">CaCO₃ + 2CH₃COOH → (CH₃COO)₂Ca + H₂O + CO₂↑</div></li>
                       )}
                     </ul>
                   ),

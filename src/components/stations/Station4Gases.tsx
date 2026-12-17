@@ -368,7 +368,7 @@ export const Station4Gases: React.FC<Station4Props> = ({
         </div>
 
         {/* Right Balancing & Verification Deck (5 cols) */}
-        <div className="lg:col-span-5 space-y-5">
+        <div className="lg:col-span-5 min-w-0 space-y-5">
           <section className="bg-white border border-slate-200 rounded-xl p-5 space-y-4">
             <div>
               <p className="text-xs text-slate-500">Крок 3 · Закон збереження маси речовин</p>
@@ -378,71 +378,45 @@ export const Station4Gases: React.FC<Station4Props> = ({
             </div>
 
             <div className="bg-[#F7F9FB] border border-slate-200 rounded-xl p-4 space-y-4">
-              <div className="flex flex-wrap items-center justify-center gap-2 font-mono text-base font-semibold text-slate-900">
-                <div className="inline-flex items-center border border-slate-300 bg-white rounded-lg overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => adjustCoeff(setCoeffA, -1)}
-                    aria-label="Зменшити коефіцієнт перед H2O2"
-                    className="p-1.5 hover:bg-slate-100 text-slate-700"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-7 text-center tabular-nums text-sky-800">{coeffA}</span>
-                  <button
-                    type="button"
-                    onClick={() => adjustCoeff(setCoeffA, 1)}
-                    aria-label="Збільшити коефіцієнт перед H2O2"
-                    className="p-1.5 hover:bg-slate-100 text-slate-700"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-                <span>H₂O₂</span>
-                <span className="text-slate-500 text-sm">→</span>
+              <output
+                className="quest-equation quest-balance-equation font-mono font-semibold text-slate-900"
+                aria-label="Поточне рівняння розкладу гідроген пероксиду"
+                htmlFor="balance-a balance-b balance-c"
+              >
+                <span>{coeffA > 1 ? coeffA : ''}H₂O₂</span>
+                <span className="quest-balance-separator">{' → '}</span>
+                <span>{coeffB > 1 ? coeffB : ''}H₂O</span>
+                <span className="quest-balance-separator">{' + '}</span>
+                <span>{coeffC > 1 ? coeffC : ''}O₂↑</span>
+              </output>
 
-                <div className="inline-flex items-center border border-slate-300 bg-white rounded-lg overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => adjustCoeff(setCoeffB, -1)}
-                    aria-label="Зменшити коефіцієнт перед H2O"
-                    className="p-1.5 hover:bg-slate-100 text-slate-700"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-7 text-center tabular-nums text-sky-800">{coeffB}</span>
-                  <button
-                    type="button"
-                    onClick={() => adjustCoeff(setCoeffB, 1)}
-                    aria-label="Збільшити коефіцієнт перед H2O"
-                    className="p-1.5 hover:bg-slate-100 text-slate-700"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
+              <fieldset className="min-w-0">
+                <legend className="text-xs font-semibold text-slate-700 mb-2">Коефіцієнти перед формулами</legend>
+                <div className="quest-coefficient-grid">
+                  {[
+                    { id: 'balance-a', formula: 'H₂O₂', spoken: 'H2O2', value: coeffA, setter: setCoeffA },
+                    { id: 'balance-b', formula: 'H₂O', spoken: 'H2O', value: coeffB, setter: setCoeffB },
+                    { id: 'balance-c', formula: 'O₂', spoken: 'O2', value: coeffC, setter: setCoeffC },
+                  ].map(({ id, formula, spoken, value, setter }) => (
+                    <div key={id} className="quest-coefficient" role="group" aria-label={`Коефіцієнт перед ${spoken}`}>
+                      <span className="font-mono text-sm font-semibold">{formula}</span>
+                      <div className="inline-flex items-center border border-slate-300 bg-white rounded-lg">
+                        <button type="button" onClick={() => adjustCoeff(setter, -1)}
+                          aria-label={`Зменшити коефіцієнт перед ${spoken}`}
+                          className="quest-coeff-button rounded-l-lg hover:bg-slate-100 text-slate-700">
+                          <Minus className="w-3.5 h-3.5" />
+                        </button>
+                        <span id={id} className="w-5 text-center font-mono font-semibold tabular-nums text-sky-800">{value}</span>
+                        <button type="button" onClick={() => adjustCoeff(setter, 1)}
+                          aria-label={`Збільшити коефіцієнт перед ${spoken}`}
+                          className="quest-coeff-button rounded-r-lg hover:bg-slate-100 text-slate-700">
+                          <Plus className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-                <span>H₂O +</span>
-
-                <div className="inline-flex items-center border border-slate-300 bg-white rounded-lg overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => adjustCoeff(setCoeffC, -1)}
-                    aria-label="Зменшити коефіцієнт перед O2"
-                    className="p-1.5 hover:bg-slate-100 text-slate-700"
-                  >
-                    <Minus className="w-3.5 h-3.5" />
-                  </button>
-                  <span className="w-7 text-center tabular-nums text-sky-800">{coeffC}</span>
-                  <button
-                    type="button"
-                    onClick={() => adjustCoeff(setCoeffC, 1)}
-                    aria-label="Збільшити коефіцієнт перед O2"
-                    className="p-1.5 hover:bg-slate-100 text-slate-700"
-                  >
-                    <Plus className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-                <span>O₂↑</span>
-              </div>
+              </fieldset>
 
               <div className="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200 text-xs font-mono tabular-nums">
                 <div className="bg-white border border-slate-200 rounded-lg p-2.5 text-center">

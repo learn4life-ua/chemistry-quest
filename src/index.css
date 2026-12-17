@@ -165,3 +165,56 @@
   .quest-shell { background: #fff; }
   .quest-shell section.bg-white { box-shadow: none; }
 }
+
+/* Chemical formulas stay together; only their own line can scroll when needed. */
+.quest-equation {
+  display: block;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+}
+.quest-equation:focus-visible {
+  outline: 2px solid #6d4df6;
+  outline-offset: -2px;
+}
+.quest-balance-equation {
+  display: flex;
+  align-items: center;
+  justify-content: safe center;
+  column-gap: clamp(.25rem, 1vw, .6rem);
+  border: 1px solid #ddd3ff;
+  background: #fff;
+  border-radius: .65rem;
+  padding: .6rem .35rem;
+  font-size: clamp(1rem, 3.9vw, 1.25rem);
+}
+.quest-balance-equation > span { flex: none; }
+.quest-balance-separator { color: #5d3ce7; }
+.quest-coefficient-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+  gap: .45rem;
+}
+.quest-coefficient {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  padding: .35rem;
+  background: #f5f2ff;
+  border: 1px solid #ddd3ff;
+  border-radius: .65rem;
+}
+.quest-coeff-button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  display: inline-grid;
+  place-items: center;
+}
+.quest-coeff-button:focus-visible {
+  outline: 2px solid #6d4df6;
+  outline-offset: -2px;
+}

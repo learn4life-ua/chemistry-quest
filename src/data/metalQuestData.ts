@@ -113,7 +113,7 @@ export const METALS_MODEL: Record<MetalKey, MetalSpec> = {
     isAmphoteric: false,
     physicalSummary: 'Легкий сріблясто-білий метал (ρ = 1,74 г/см³), найактивніший серед п’яти зразків.',
     equationNote:
-      'Mg (Магній): Mg + 2H₂O → Mg(OH)₂↓ + H₂↑ (у гарячій воді, рожевий ф/ф); Mg + 2HCl → MgCl₂ + H₂↑ (бурхливо); з NaOH не реагує.',
+      'Mg (Магній): Mg + 2H₂O → Mg(OH)₂↓ + H₂↑ (у гарячій воді, фенолфталеїн набуває рожевого забарвлення); Mg + 2HCl → MgCl₂ + H₂↑ (бурхливо); з NaOH не реагує.',
     reactions: {
       water: {
         gas: 'slow',

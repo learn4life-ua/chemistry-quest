@@ -186,7 +186,7 @@ export default function App() {
           <button
             type="button"
             onClick={() => setView('welcome')}
-            className="quest-brand text-base sm:text-lg font-bold tracking-tight text-slate-900 hover:text-sky-800 transition-colors whitespace-nowrap shrink-0"
+            className="quest-brand text-base sm:text-lg font-bold tracking-tight text-slate-900 hover:text-sky-800 transition-colors whitespace-nowrap min-w-0 shrink lg:shrink-0"
           >
             <span className="quest-brand-mark" aria-hidden="true">⚛</span>
             <span className="quest-brand-copy"><strong>Chemistry Learning Hub</strong><small>Віртуальна лабораторія · Коледж</small></span>
