@@ -1,7 +1,7 @@
 import React, {useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
-import {EcoQuest} from './components/EcoQuest';
+import {EcoDetectiveQuest as EcoQuest} from './components/EcoDetectiveQuest';
 import {LAB_IMAGES} from './data/chemistryData';
 import './index.css';
 
