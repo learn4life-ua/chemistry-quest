@@ -195,7 +195,7 @@ export default function App() {
           {/* Zone 2: 4 clean single-line text nav links */}
           <nav
             aria-label="Основна навігація"
-            className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600"
           >
             {[
               { id: 'lab' as AppView, label: 'Лабораторія' },
@@ -228,7 +228,8 @@ export default function App() {
           </nav>
 
           {/* Zone 3: 1 primary action button */}
-          <div className="shrink-0">
+          <div className="flex shrink-0 items-center gap-3">
+            <a href="#" className="hidden xl:inline-flex min-h-11 items-center text-xs leading-tight font-semibold text-white hover:underline">Усі квести</a>
             {view === 'welcome' ? (
               <button
                 type="button"
@@ -256,7 +257,7 @@ export default function App() {
         {/* Mobile compact nav row (strictly below 15% mobile height cap) */}
         <nav
           aria-label="Мобільна навігація"
-          className="md:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-between gap-3 text-xs font-medium text-slate-600 overflow-x-auto"
+          className="lg:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-between gap-3 text-xs font-medium text-slate-600 overflow-x-auto"
         >
           {[
             { id: 'lab' as AppView, label: 'Лабораторія' },
@@ -649,6 +650,7 @@ export default function App() {
           <span>
             Chemistry Learning Hub · Інтерактивний лабораторний квест
           </span>
+          <a href="#" className="quest-footer-link hover:underline">Усі квести</a>
           <a href="https://learn4life-ua.github.io/chemistry-learning-hub/" className="quest-footer-link hover:underline">До головного хабу</a>
           <a
             href="https://learn4life-ua.github.io/chemistry-learning-hub/virtual-lab/"
