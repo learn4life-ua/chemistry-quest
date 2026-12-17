@@ -76,7 +76,6 @@ export const MetalCodeQuest: React.FC = () => {
   // Final identification form
   const [guesses, setGuesses] = useState<Record<number, MetalKey | ''>>({});
   const [densityShown, setDensityShown] = useState<Record<number, boolean>>({});
-  const [evidence, setEvidence] = useState<Record<number, string>>({});
   const [amphotericAnswer, setAmphotericAnswer] = useState<string>('');
   const [validationMsg, setValidationMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<boolean>(false);
@@ -110,12 +109,12 @@ export const MetalCodeQuest: React.FC = () => {
     return densityShown[idx] ? compatible.includes(key) : records.length >= 2 && compatible.length === 1;
   });
   const testedTwiceCount = sufficient.filter(Boolean).length;
-  const filledGuessesCount = assignedMetals.filter((_, idx) => Boolean(guesses[idx] && evidence[idx]?.trim())).length;
+  const filledGuessesCount = assignedMetals.filter((_, idx) => Boolean(guesses[idx])).length;
   const currentAction = submitted ? 'Зіставте свої докази з поясненнями у звіті.'
     : isAnimating ? 'Спостерігайте за поверхнею зразка й рідиною.'
     : tubeUsedBy !== null ? 'Для наступної реакції візьміть свіжий зразок у чистій пробірці.'
     : testedTwiceCount < 5 ? `Зберіть достатньо доказів для всіх зразків (${testedTwiceCount}/5). Якщо ознаки збігаються, звіртеся з даними про густину.`
-    : 'Запишіть склад і докази для кожного зразка, дайте відповідь на запитання та подайте звіт.';
+    : 'Оберіть метал для кожного зразка, дайте відповідь на запитання та подайте звіт.';
 
   const startNewCase = () => {
     clearTimers();
@@ -136,7 +135,6 @@ export const MetalCodeQuest: React.FC = () => {
     setConfirmKey(false);
     setGuesses({});
     setDensityShown({});
-    setEvidence({});
     setSwappingTube(false);
     setAmphotericAnswer('');
     setValidationMsg(null);
@@ -228,8 +226,6 @@ export const MetalCodeQuest: React.FC = () => {
       setValidationMsg(`Зразок №${missingEvidence + 1}: доказів недостатньо. Потрібна реакція та незалежна ознака: інша перевірка або дані про густину.`);
       return;
     }
-    const missingNote = assignedMetals.findIndex((_, idx) => !evidence[idx]?.trim());
-    if (missingNote !== -1) { setValidationMsg(`Запишіть обґрунтування для зразка №${missingNote + 1}.`); return; }
     const missing = assignedMetals
       .map((_, idx) => idx + 1)
       .filter((num) => !guesses[num - 1]);
@@ -297,8 +293,6 @@ export const MetalCodeQuest: React.FC = () => {
       `Звання: ${expertRank} | Дослідів: ${experimentCount} | Порушень методики: ${violationsCount} | Підказок: ${unlockedHints}/4`,
       `Код активності (від найактивнішого): ${codeStr}`,
       '',
-      'Обґрунтування:',
-      ...assignedMetals.map((_, idx) => `• Зразок №${idx+1}: ${evidence[idx] ?? ''}`),
       'Підтверджені метали та рівняння реакцій:',
       ...assignedMetals.map((key, idx) => `• Зразок №${idx + 1}: ${METALS_MODEL[key].equationNote}`),
     ];
@@ -871,7 +865,7 @@ export const MetalCodeQuest: React.FC = () => {
           <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-900 mt-0.5">
             Розшифрування коду металу
           </h2>
-          <p className="mt-2 text-sm text-slate-600">Зіставте кілька ознак: дві розрізнювальні реакції або реакцію й дані про густину. Швидкість бульбашок сама по собі не визначає метал. Відповіді не зберігаються та не передаються на сервер.</p>
+          <p className="mt-2 text-sm text-slate-600">Зіставте кілька ознак: дві розрізнювальні реакції або реакцію й дані про густину. Потім оберіть відповідь зі списку. Швидкість бульбашок сама по собі не визначає метал. Відповіді не зберігаються та не передаються на сервер.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
@@ -912,11 +906,6 @@ export const MetalCodeQuest: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <label htmlFor={`metal-evidence-${idx}`} className="mt-3 block text-xs font-semibold">На чому ґрунтується висновок?</label>
-                <textarea id={`metal-evidence-${idx}`} rows={3} maxLength={350}
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2 text-sm"
-                  value={evidence[idx] ?? ''} onChange={e => { setEvidence(prev => ({...prev,[idx]:e.target.value})); setSubmitted(false); }}
-                />
               </div>
             );
           })}
@@ -976,7 +965,7 @@ export const MetalCodeQuest: React.FC = () => {
                 <h3 className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 mt-0.5">
                   Результат: {correctCount} із 5 металів · Оцінка {score12}/12 ({score100}%)
                 </h3>
-                <p className="text-xs text-slate-600 mt-1">Бали за склад зразків і практичне питання. Обґрунтування перевіряє викладач.</p>
+                <p className="text-xs text-slate-600 mt-1">Бали за склад зразків і відповідь на практичне запитання.</p>
                 <p className="text-sm text-slate-700 mt-1">
                   Питання з амфотерності:{' '}
                   <strong>

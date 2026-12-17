@@ -100,7 +100,6 @@ export const EcoDetectiveQuest: React.FC = () => {
 
   // Detective report & remediation
   const [reportChoices, setReportChoices] = useState<Record<number, EcoSampleKey | ''>>({});
-  const [evidenceNotes, setEvidenceNotes] = useState<Record<number, string>>({});
   const [remediationChoice, setRemediationChoice] = useState<string>('');
   const [validationMsg, setValidationMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<boolean>(false);
@@ -142,14 +141,14 @@ export const EcoDetectiveQuest: React.FC = () => {
     )).length === 1;
   });
   const sufficientCount = sufficient.filter(Boolean).length;
-  const reportFilledCount = activeLetters.filter((_, idx) => Boolean(reportChoices[idx] && evidenceNotes[idx]?.trim())).length;
+  const reportFilledCount = activeLetters.filter((_, idx) => Boolean(reportChoices[idx])).length;
   const currentAction = submitted
     ? 'Справу розглянуто. Зіставте свій висновок із поясненнями у звіті.'
     : isAnimating ? 'Дочекайтеся завершення досліду й зафіксуйте ознаку.'
     : tubeUsedBy !== null ? 'Перед наступною перевіркою візьміть свіжу порцію.'
     : sufficientCount < sampleCount
       ? `Зберіть достатньо доказів для кожної проби (${sufficientCount} із ${sampleCount}). Почніть з pH або самі оберіть іншу перевірку.`
-      : 'Доказів достатньо. Запишіть, які ознаки підтримують ваш висновок, і подайте звіт.';
+      : 'Доказів достатньо. Оберіть висновок для кожної проби й подайте звіт.';
 
   const startNewCase = (nextDifficulty: EcoDifficulty = difficulty) => {
     clearTimers();
@@ -172,7 +171,6 @@ export const EcoDetectiveQuest: React.FC = () => {
     setUnlockedHints(0);
     setPendingKeyConfirm(false);
     setReportChoices({});
-    setEvidenceNotes({});
     setSwappingTube(false);
     setRemediationChoice('');
     setValidationMsg(null);
@@ -286,11 +284,6 @@ export const EcoDetectiveQuest: React.FC = () => {
       setValidationMsg(`Проба ${activeLetters[missingEvidence]}: доказів недостатньо. Оберіть ще одну перевірку, яка допоможе розрізнити варіанти.`);
       return;
     }
-    const missingNotes = activeLetters.findIndex((_, i) => !evidenceNotes[i]?.trim());
-    if (missingNotes !== -1) {
-      setValidationMsg(`Запишіть обґрунтування для проби ${activeLetters[missingNotes]}.`);
-      return;
-    }
     const missingSamples = activeLetters.filter((_, idx) => !reportChoices[idx]);
     if (missingSamples.length > 0) {
       labAudio.playError();
@@ -337,8 +330,6 @@ export const EcoDetectiveQuest: React.FC = () => {
       `Результат: ${correctSamplesCount}/${sampleCount} проб + екорішення (${remediationCorrect ? 'правильно' : 'помилка'}) → ${finalScore12}/12 балів (${finalScore100}%)`,
       `Звання: ${detectiveRank} | Дослідів: ${experimentCount} | Порушень методики: ${protocolViolations} | Підказок: ${unlockedHints}/4`,
       '',
-      'Обґрунтування студента:',
-      ...activeLetters.map((letter, i) => `• Проба ${letter}: ${evidenceNotes[i] ?? ''}`),
       '',
       'Правильні висновки та йонні рівняння:',
       ...assignedSamples.map((key, idx) => `• Проба ${activeLetters[idx]}: ${ECO_SAMPLES_MODEL[key].equationNote}`),
@@ -919,7 +910,7 @@ export const EcoDetectiveQuest: React.FC = () => {
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
         <div>
           <p className="text-xs text-slate-500">Підсумковий звіт розслідування</p>
-          <p className="text-sm text-slate-600 mt-2">Не треба виконувати всі досліди. Для кожної проби потрібні щонайменше дві перевірки, які разом залишають один варіант. Дані цього квесту не зберігаються й не передаються на сервер.</p>
+          <p className="text-sm text-slate-600 mt-2">Не треба виконувати всі досліди. Зберіть щонайменше дві розрізнювальні ознаки для кожної проби й оберіть відповідь. Дані цього квесту не зберігаються й не передаються на сервер.</p>
           <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-900 mt-0.5">
             Висновок екодетектива та екологічна рекомендація
           </h2>
@@ -964,13 +955,6 @@ export const EcoDetectiveQuest: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <label htmlFor={`eco-evidence-${idx}`} className="block mt-3 text-xs font-semibold text-slate-800">Що підтверджує ваш висновок?</label>
-                <textarea id={`eco-evidence-${idx}`} rows={3} maxLength={350}
-                  className="w-full mt-1 rounded-lg border border-slate-300 bg-white p-2 text-sm"
-                  value={evidenceNotes[idx] ?? ''}
-                  onChange={(e) => { setEvidenceNotes(prev => ({ ...prev, [idx]: e.target.value })); setSubmitted(false); }}
-                  placeholder="Назвіть ознаки і поясніть, як вони розрізняють варіанти."
-                />
               </div>
             );
           })}
@@ -1031,7 +1015,7 @@ export const EcoDetectiveQuest: React.FC = () => {
                 <h3 className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 mt-0.5">
                   Результат: {correctSamplesCount} із {sampleCount} проб · Оцінка {finalScore12}/12 ({finalScore100}%)
                 </h3>
-                <p className="text-xs text-slate-600 mt-1">Автоматична самоперевірка оцінює склад і екорішення. Обґрунтування перевіряє викладач.</p>
+                <p className="text-xs text-slate-600 mt-1">Автоматична самоперевірка оцінює склад проб і відповідь на екологічне запитання.</p>
                 <p className="text-sm text-slate-700 mt-1">
                   Екологічне рішення:{' '}
                   <strong>{remediationCorrect ? 'підхід обрано правильно' : 'перегляньте модельний варіант із контрольованим осадженням і перевіркою води'}</strong>.

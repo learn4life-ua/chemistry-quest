@@ -83,7 +83,6 @@ export const KitchenChemistryQuest: React.FC = () => {
 
   // Final expertise form
   const [guesses, setGuesses] = useState<Record<number, KitchenPowderKey | ''>>({});
-  const [evidenceNotes, setEvidenceNotes] = useState<Record<number,string>>({});
   const [culinaryAnswer, setCulinaryAnswer] = useState<string>('');
   const [validationMsg, setValidationMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<boolean>(false);
@@ -158,7 +157,6 @@ export const KitchenChemistryQuest: React.FC = () => {
     setUnlockedHints(0);
     setConfirmKey(false);
     setGuesses({});
-    setEvidenceNotes({});
     setSwappingCup(false);
     setCulinaryAnswer('');
     setValidationMsg(null);
@@ -240,11 +238,6 @@ export const KitchenChemistryQuest: React.FC = () => {
     const noEvidence = sufficient.findIndex(ok => !ok);
     if (noEvidence !== -1) {
       setValidationMsg(`Банка №${noEvidence + 1}: доказів недостатньо. Проведіть іншу перевірку, щоб розрізнити варіанти.`);
-      return;
-    }
-    const noExplanation = assignedPowders.findIndex((_,i) => !evidenceNotes[i]?.trim());
-    if (noExplanation !== -1) {
-      setValidationMsg(`Запишіть обґрунтування для банки №${noExplanation + 1}.`);
       return;
     }
     const missing = assignedPowders
@@ -770,7 +763,7 @@ export const KitchenChemistryQuest: React.FC = () => {
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 space-y-5">
         <div>
           <p className="text-xs text-slate-500">Підсумковий висновок</p>
-          <p className="text-sm text-slate-600 mt-2">Не виконуйте всі проби підряд: для кожної банки потрібні щонайменше дві ознаки, що залишають один варіант. Відповіді не зберігаються та не передаються на сервер.</p>
+          <p className="text-sm text-slate-600 mt-2">Не виконуйте всі проби підряд: зберіть щонайменше дві розрізнювальні ознаки для кожної банки й оберіть відповідь. Відповіді не зберігаються та не передаються на сервер.</p>
           <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-900 mt-0.5">
             Акт експертизи білих порошків
           </h2>
@@ -814,12 +807,6 @@ export const KitchenChemistryQuest: React.FC = () => {
                     </option>
                   ))}
                 </select>
-                <label className="block mt-3 text-xs font-semibold" htmlFor={`kitchen-evidence-${idx}`}>Які ознаки підтверджують висновок?</label>
-                <textarea id={`kitchen-evidence-${idx}`} rows={3} maxLength={350}
-                  className="w-full mt-1 rounded-lg border border-slate-300 bg-white p-2 text-sm"
-                  value={evidenceNotes[idx] ?? ''}
-                  onChange={e => { setEvidenceNotes(prev => ({...prev,[idx]:e.target.value})); setSubmitted(false); }}
-                />
               </div>
             );
           })}
@@ -879,7 +866,7 @@ export const KitchenChemistryQuest: React.FC = () => {
                 <h3 className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 mt-0.5">
                   Результат: {correctCount} із {jarCount} порошків · Оцінка {score12}/12 ({score100}%)
                 </h3>
-                <p className="text-xs text-slate-600 mt-1">Автоматично перевіряються вибрані відповіді. Пояснення оцінює викладач.</p>
+                <p className="text-xs text-slate-600 mt-1">Автоматично перевіряються вибрані відповіді.</p>
                 <p className="text-sm text-slate-700 mt-1">
                   Прикладне запитання:{' '}
                   <strong>
