@@ -651,6 +651,7 @@ export default function App() {
           <span>
             Chemistry Learning Hub · Інтерактивний лабораторний квест для Learn4Life-UA
           </span>
+          <a href="https://learn4life-ua.github.io/chemistry-learning-hub/" className="quest-footer-link hover:underline">До головного хабу</a>
           <a
             href="https://learn4life-ua.github.io/chemistry-learning-hub/virtual-lab/"
             target="_blank"
