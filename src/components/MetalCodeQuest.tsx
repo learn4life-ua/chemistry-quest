@@ -75,7 +75,6 @@ export const MetalCodeQuest: React.FC = () => {
 
   // Final identification form
   const [guesses, setGuesses] = useState<Record<number, MetalKey | ''>>({});
-  const [densityShown, setDensityShown] = useState<Record<number, boolean>>({});
   const [amphotericAnswer, setAmphotericAnswer] = useState<string>('');
   const [validationMsg, setValidationMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState<boolean>(false);
@@ -102,18 +101,17 @@ export const MetalCodeQuest: React.FC = () => {
   const currentMetalSpec = METALS_MODEL[currentMetalKey];
 
   const testedOnceCount = journal.filter((r) => Object.keys(r).length >= 1).length;
-  const sufficient = assignedMetals.map((key, idx) => {
-    const records = Object.entries(journal[idx] ?? {}) as [MetalReagentKey, MetalReactionResult][];
-    if (!records.length) return false;
-    const compatible = ALL_METAL_KEYS.filter(k => records.every(([r, v]) => seen(r, METALS_MODEL[k].reactions[r]) === seen(r,v)));
-    return densityShown[idx] ? compatible.includes(key) : records.length >= 2 && compatible.length === 1;
-  });
-  const testedTwiceCount = sufficient.filter(Boolean).length;
+  // In this model the first finished reaction unlocks independent density data for that specimen.
+  const densityBySample = assignedMetals.map((key, idx) =>
+    Object.keys(journal[idx] ?? {}).length ? DENSITY[key] : undefined
+  );
+  const sufficient = densityBySample.map(Boolean);
+  const supportedCount = sufficient.filter(Boolean).length;
   const filledGuessesCount = assignedMetals.filter((_, idx) => Boolean(guesses[idx])).length;
   const currentAction = submitted ? 'Зіставте свої докази з поясненнями у звіті.'
     : isAnimating ? 'Спостерігайте за поверхнею зразка й рідиною.'
     : tubeUsedBy !== null ? 'Для наступної реакції візьміть свіжий зразок у чистій пробірці.'
-    : testedTwiceCount < 5 ? `Зберіть достатньо доказів для всіх зразків (${testedTwiceCount}/5). Якщо ознаки збігаються, звіртеся з даними про густину.`
+    : supportedCount < 5 ? `Завершіть хоча б один дослід для кожного зразка (${supportedCount}/5). Густина додасться в журнал автоматично.`
     : 'Оберіть метал для кожного зразка, дайте відповідь на запитання та подайте звіт.';
 
   const startNewCase = () => {
@@ -134,7 +132,6 @@ export const MetalCodeQuest: React.FC = () => {
     setUnlockedHints(0);
     setConfirmKey(false);
     setGuesses({});
-    setDensityShown({});
     setSwappingTube(false);
     setAmphotericAnswer('');
     setValidationMsg(null);
@@ -223,7 +220,7 @@ export const MetalCodeQuest: React.FC = () => {
     if (isAnimating) { setValidationMsg('Дочекайтеся завершення досліду.'); return; }
     const missingEvidence = sufficient.findIndex(ok => !ok);
     if (missingEvidence !== -1) {
-      setValidationMsg(`Зразок №${missingEvidence + 1}: доказів недостатньо. Потрібна реакція та незалежна ознака: інша перевірка або дані про густину.`);
+      setValidationMsg(`Зразок №${missingEvidence + 1}: доказів недостатньо. Завершіть дослід: спостереження й окремі модельні дані про густину з’являться в журналі.`);
       return;
     }
     const missing = assignedMetals
@@ -458,8 +455,8 @@ export const MetalCodeQuest: React.FC = () => {
             },
             {
               id: 'confirm',
-              label: `Достатньо доказів (${testedTwiceCount}/5)`,
-              done: testedTwiceCount === 5,
+              label: `Достатньо доказів (${supportedCount}/5)`,
+              done: supportedCount === 5,
             },
             {
               id: 'decode',
@@ -549,16 +546,11 @@ export const MetalCodeQuest: React.FC = () => {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 text-sm">
-              <button type="button" disabled={!Object.keys(journal[activeSampleIdx] ?? {}).length || isAnimating}
-                onClick={() => setDensityShown(prev => ({...prev,[activeSampleIdx]:true}))}
-                className="min-h-11 rounded-lg border border-slate-300 bg-white px-3 py-2 font-semibold disabled:opacity-50">
-                Дані про густину
-              </button>
-              <span aria-live="polite" className="text-slate-700">{densityShown[activeSampleIdx]
-                ? `Зразок №${activeSampleIdx+1}: близько ${DENSITY[currentMetalKey]} г/см³`
-                : 'Доступні після першого спостереження.'}</span>
-            </div>
+            <p aria-live="polite" className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">
+              {densityBySample[activeSampleIdx]
+                ? `Модельна густина зразка №${activeSampleIdx + 1}: ${densityBySample[activeSampleIdx]} г/см³ · записано в журнал`
+                : 'Модельна густина з’явиться після завершення першого досліду з цим зразком.'}
+            </p>
             <details className="text-xs text-slate-700">
               <summary className="cursor-pointer font-semibold">Довідкові густини чистих металів</summary>
               <p className="mt-2">{ALL_METAL_KEYS.map(k => `${k}: ${DENSITY[k]}`).join(' · ')} г/см³. Значення округлено для моделі.</p>
@@ -815,7 +807,7 @@ export const MetalCodeQuest: React.FC = () => {
       <section className="bg-white border border-slate-200 rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
           <h2 className="text-base font-semibold text-slate-900">Таблиця спостережень за зразками</h2>
-          <span className="text-xs text-slate-500">Автоматичний запис кожного досліду</span>
+          <span className="text-xs text-slate-500">Густина додається після першого завершеного досліду зі зразком. Це окремі модельні дані, а не результат реакції.</span>
         </div>
 
         <div className="overflow-x-auto">
@@ -823,7 +815,7 @@ export const MetalCodeQuest: React.FC = () => {
             <thead>
               <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
                 <th className="py-2.5 px-3 font-semibold">Зразок</th>
-                <th className="py-2.5 px-3 font-semibold">Гаряча H₂O (+ ф/ф)</th>
+                <th className="py-2.5 px-3 font-semibold">Гаряча вода + фенолфталеїн</th>
                 <th className="py-2.5 px-3 font-semibold">HCl (розб.)</th>
                 <th className="py-2.5 px-3 font-semibold">NaOH (водн.)</th>
                 <th className="py-2.5 px-3 font-semibold">CuSO₄ (блакитний)</th>
@@ -850,7 +842,7 @@ export const MetalCodeQuest: React.FC = () => {
                       </td>
                     );
                   })}
-                  <td className="py-3 px-3">{densityShown[idx] ? DENSITY[assignedMetals[idx]] : '—'}</td>
+                  <td className="py-3 px-3">{densityBySample[idx] ?? '—'}</td>
                 </tr>
               ))}
             </tbody>
@@ -865,7 +857,7 @@ export const MetalCodeQuest: React.FC = () => {
           <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-900 mt-0.5">
             Розшифрування коду металу
           </h2>
-          <p className="mt-2 text-sm text-slate-600">Зіставте кілька ознак: дві розрізнювальні реакції або реакцію й дані про густину. Потім оберіть відповідь зі списку. Швидкість бульбашок сама по собі не визначає метал. Відповіді не зберігаються та не передаються на сервер.</p>
+          <p className="mt-2 text-sm text-slate-600">Зіставте ознаки реакцій і модельну густину, яку журнал додає автоматично. Потім оберіть відповідь зі списку. Швидкість бульбашок сама по собі не визначає метал. Відповіді не зберігаються та не передаються на сервер.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
