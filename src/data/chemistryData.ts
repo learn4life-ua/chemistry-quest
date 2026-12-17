@@ -1,9 +1,9 @@
 import { StationMeta } from '../types/quest';
 
 export const LAB_IMAGES = {
-  heroLab: '/src/assets/images/hero_chemistry_lab_1797500245624.jpg',
-  safetyBench: '/src/assets/images/safety_station_bench_1797500245553.jpg',
-  doorLock: '/src/assets/images/door_keypad_lock_1797500245006.jpg',
+  heroLab: `${import.meta.env.BASE_URL}src/assets/images/hero_chemistry_lab_1797500245624.jpg`,
+  safetyBench: `${import.meta.env.BASE_URL}src/assets/images/safety_station_bench_1797500245553.jpg`,
+  doorLock: `${import.meta.env.BASE_URL}src/assets/images/door_keypad_lock_1797500245006.jpg`,
 } as const;
 
 export const DOOR_CODE = '73254';
