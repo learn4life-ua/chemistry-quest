@@ -328,7 +328,7 @@ export default function App() {
                     onClick={() => setView('methodology')}
                     className="text-sm font-medium text-slate-700 hover:text-sky-800 underline underline-offset-4 whitespace-nowrap"
                   >
-                    Методичний паспорт для викладача
+                    Як проходити квест і критерії оцінювання
                   </button>
                 </div>
               </div>
