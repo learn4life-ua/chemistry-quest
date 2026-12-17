@@ -6,10 +6,10 @@ export const MethodologyView: React.FC = () => {
     <div className="space-y-6">
       <div className="pb-5 border-b border-slate-200">
         <p className="text-xs text-slate-500">
-          Методичний супровід для викладачів та студентів · Chemistry Learning Hub (Learn4Life-UA)
+          Порядок роботи та критерії оцінювання · Chemistry Learning Hub (Learn4Life-UA)
         </p>
         <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 mt-1">
-          Методичний паспорт лабораторного веб-квесту
+          Методика проходження лабораторного квесту
         </h2>
       </div>
 
@@ -49,19 +49,15 @@ export const MethodologyView: React.FC = () => {
         </h3>
         <div className="divide-y divide-slate-100">
           {STATIONS.map((s) => (
-            <div key={s.id} className="py-4 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-12 gap-3">
-              <div className="lg:col-span-4">
+            <div key={s.id} className="py-4 first:pt-0 last:pb-0 grid grid-cols-1 lg:grid-cols-2 gap-3">
+              <div className="min-w-0">
                 <div className="text-sm font-semibold text-slate-900">{s.title}</div>
                 <div className="text-xs text-slate-500 mt-0.5">
                   {s.curriculumTag} · ~{s.durationMin} хв
                 </div>
               </div>
-              <div className="lg:col-span-5 text-sm text-slate-700 leading-relaxed">
+              <div className="text-sm text-slate-700 leading-relaxed">
                 {s.learningOutcome}
-              </div>
-              <div className="lg:col-span-3 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-2.5">
-                <span className="font-semibold text-slate-900 block mb-0.5">Виведення цифри ({s.codeDigit}):</span>
-                {s.codeDerivation}
               </div>
             </div>
           ))}
