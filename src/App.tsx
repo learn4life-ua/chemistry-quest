@@ -178,17 +178,18 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7F9FB] text-slate-900">
+    <div className="quest-shell min-h-screen flex flex-col text-slate-900">
       {/* Strict 3-Zone Top Bar Contract */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200 no-print">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <header className="quest-header sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200 no-print">
+        <div className="quest-header-inner max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
           {/* Zone 1: Single-element Brand wordmark */}
           <button
             type="button"
             onClick={() => setView('welcome')}
-            className="text-base sm:text-lg font-bold tracking-tight text-slate-900 hover:text-sky-800 transition-colors whitespace-nowrap shrink-0"
+            className="quest-brand text-base sm:text-lg font-bold tracking-tight text-slate-900 hover:text-sky-800 transition-colors whitespace-nowrap shrink-0"
           >
-            Chemistry Learning Hub
+            <span className="quest-brand-mark" aria-hidden="true">⚛</span>
+            <span className="quest-brand-copy"><strong>Chemistry Learning Hub</strong><small>Віртуальна лабораторія · Коледж</small></span>
           </button>
 
           {/* Zone 2: 4 clean single-line text nav links */}
@@ -285,10 +286,10 @@ export default function App() {
         {view === 'welcome' && (
           <div className="space-y-10">
             {/* 2-Column Balanced Hero Split */}
-            <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-              <div className="lg:col-span-6 flex flex-col justify-between bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
+            <section className="quest-hero grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+              <div className="quest-hero-copy lg:col-span-6 flex flex-col justify-between bg-white border border-slate-200 rounded-xl p-6 sm:p-8">
                 <div className="space-y-4">
-                  <div className="text-xs font-medium text-slate-500 flex flex-wrap items-center gap-2">
+                  <div className="quest-eyebrow text-xs font-medium text-slate-500 flex flex-wrap items-center gap-2">
                     <span>Learn4Life-UA</span>
                     <span aria-hidden="true">·</span>
                     <span>Лабораторія № 407</span>
@@ -332,7 +333,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="lg:col-span-6 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[280px]">
+              <div className="quest-hero-image lg:col-span-6 rounded-xl overflow-hidden border border-slate-200 bg-slate-100 min-h-[280px]">
                 {!heroImgError ? (
                   <img
                     src={LAB_IMAGES.heroLab}
@@ -352,8 +353,8 @@ export default function App() {
             {/* Full-Width 4-Metric Academic Overview Strip */}
             <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-white border border-slate-200 rounded-xl p-5">
               <div>
-                <div className="text-xs text-slate-500">Навчальна програма</div>
-                <div className="text-base font-semibold text-slate-900 mt-1">НУШ 9–11 кл. / І курс</div>
+                <div className="text-xs text-slate-500">Практикум для студентів коледжу</div>
+                <div className="text-base font-semibold text-slate-900 mt-1">Загальна та неорганічна хімія</div>
               </div>
               <div>
                 <div className="text-xs text-slate-500">Тривалість практикуму</div>
@@ -389,7 +390,8 @@ export default function App() {
                       key={station.id}
                       type="button"
                       onClick={() => handleSelectStation(station.id)}
-                      className="text-left bg-white border border-slate-200 hover:border-sky-600 rounded-xl p-4 flex flex-col justify-between transition-colors"
+                      data-number={`0${station.id}`}
+                      className="quest-station-card text-left bg-white border border-slate-200 hover:border-sky-600 rounded-xl p-4 flex flex-col justify-between transition-colors"
                     >
                       <div>
                         <div className="flex items-center justify-between text-xs text-slate-500">
@@ -650,12 +652,12 @@ export default function App() {
             Chemistry Learning Hub · Інтерактивний лабораторний квест для Learn4Life-UA
           </span>
           <a
-            href="https://learn4life-ua.github.io/chemistry-learning-hub/"
+            href="https://learn4life-ua.github.io/chemistry-learning-hub/virtual-lab/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-slate-600 hover:text-sky-800 hover:underline whitespace-nowrap"
+            className="quest-footer-link text-slate-600 hover:text-sky-800 hover:underline whitespace-nowrap"
           >
-            learn4life-ua.github.io/chemistry-learning-hub
+            ← До віртуальної лабораторії
           </a>
         </div>
       </footer>
