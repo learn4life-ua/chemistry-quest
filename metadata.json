@@ -1,0 +1,6 @@
+{
+  "name": "Лабораторний квест: Код реактиву — Chemistry Learning Hub",
+  "description": "Інтерактивний навчальний веб-квест у хімічній лабораторії для Chemistry Learning Hub: техніка безпеки, якісний аналіз, пірохімічні проби, реакції газів і кількісне приготування розчинів.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
