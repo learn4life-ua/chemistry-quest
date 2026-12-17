@@ -19,7 +19,7 @@ export const MethodologyView: React.FC = () => {
           <p className="text-xs text-slate-500">Цільова аудиторія</p>
           <h3 className="text-base font-semibold text-slate-900 mt-1">Студенти коледжу</h3>
           <p className="text-sm text-slate-600 mt-2 leading-relaxed">
-            Навчальний практикум із загальної та неорганічної хімії для студентів закладів фахової передвищої освіти.
+            Навчальний практикум із предмета «Природничі науки (Хімія)» для студентів закладів фахової передвищої освіти.
           </p>
         </section>
 
