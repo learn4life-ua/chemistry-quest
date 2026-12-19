@@ -218,3 +218,24 @@
   outline: 2px solid #6d4df6;
   outline-offset: -2px;
 }
+
+/* Agro expedition uses the same visual system as the river investigation. */
+.agro-quest { min-width:0; }
+.agro-hero { background:linear-gradient(135deg,#f4f1ff,#eef2ff); border:1px solid #e6e0f5; border-radius:24px; overflow:hidden; }
+.agro-hero-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.8fr); gap:24px; align-items:stretch; }
+.agro-hero-photo { width:100%; height:100%; max-height:260px; min-height:170px; object-fit:cover; border-radius:18px; }
+.agro-quest .agro-step { min-height:56px; white-space:normal; }
+.agro-quest .agro-step span { white-space:normal; overflow:visible; text-overflow:clip; }
+.agro-quest .agro-scenario-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:100%; gap:5px; }
+.agro-quest .agro-scenario-switch button { white-space:normal; min-height:44px; text-align:left; }
+.agro-quest button:focus-visible { outline-offset:2px; }
+.agro-quest .agro-progress { height:7px; background:#e6e0f5; border-radius:99px; overflow:hidden; }
+.agro-quest .agro-progress > span { display:block; height:100%; background:#6d4df6; transition:width .25s ease; }
+.agro-catalog-card img { min-height:220px; max-height:320px; }
+@media(max-width:767px){ .agro-hero-grid { grid-template-columns:1fr; gap:16px; } .agro-hero-photo{max-height:210px;} .agro-quest .agro-scenario-switch{grid-template-columns:1fr;width:100%;} .agro-quest .agro-step{min-height:52px;} }
+@media print{.agro-hero-photo,.agro-progress{display:none!important;}}
+
+
+.agro-action-guide { scroll-margin-top: 100px; }
+.agro-quest select, .agro-quest input, .agro-quest textarea { min-width:0; max-width:100%; }
+.agro-quest .agro-scenario-switch button[aria-pressed="true"] { box-shadow:0 0 0 1px #a58aff; color:#4e31d5; font-weight:700; }
