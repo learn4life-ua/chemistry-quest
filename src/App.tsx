@@ -7,6 +7,7 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
+import { HubMenu } from './components/HubMenu';
 import { ExitLockView } from './components/ExitLockView';
 import { LabNotebookView } from './components/LabNotebookView';
 import { MethodologyView } from './components/MethodologyView';
@@ -192,10 +193,15 @@ export default function App() {
             <span className="quest-brand-copy"><strong>Chemistry Learning Hub</strong><small>Віртуальна лабораторія · Коледж</small></span>
           </button>
 
-          {/* Zone 2: 4 clean single-line text nav links */}
+          <div className="quest-header-actions">
+            <a href="#" className="quest-all-link">Усі квести</a>
+            <HubMenu inQuest />
+          </div>
+        </div>
+        <div className="quest-code-subnav">
           <nav
             aria-label="Основна навігація"
-            className="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600"
+            className="quest-code-nav"
           >
             {[
               { id: 'lab' as AppView, label: 'Лабораторія' },
@@ -226,10 +232,7 @@ export default function App() {
               );
             })}
           </nav>
-
-          {/* Zone 3: 1 primary action button */}
-          <div className="flex shrink-0 items-center gap-3">
-            <a href="#" className="hidden xl:inline-flex min-h-11 items-center text-xs leading-tight font-semibold text-white hover:underline">Усі квести</a>
+          <div className="quest-code-action">
             {view === 'welcome' ? (
               <button
                 type="button"
@@ -253,32 +256,6 @@ export default function App() {
             )}
           </div>
         </div>
-
-        {/* Mobile compact nav row (strictly below 15% mobile height cap) */}
-        <nav
-          aria-label="Мобільна навігація"
-          className="lg:hidden border-t border-slate-100 px-4 py-2 flex items-center justify-between gap-3 text-xs font-medium text-slate-600 overflow-x-auto"
-        >
-          {[
-            { id: 'lab' as AppView, label: 'Лабораторія' },
-            { id: 'notebook' as AppView, label: 'Журнал' },
-            { id: 'reference' as AppView, label: 'Довідник' },
-            { id: 'methodology' as AppView, label: 'Методика' },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setView(item.id)}
-              className={`whitespace-nowrap shrink-0 pb-0.5 border-b-2 ${
-                view === item.id
-                  ? 'border-sky-700 text-slate-950 font-semibold'
-                  : 'border-transparent text-slate-600'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
-        </nav>
       </header>
 
       {/* Main Content Container */}
@@ -665,3 +642,4 @@ export default function App() {
     </div>
   );
 }
+

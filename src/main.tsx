@@ -1,6 +1,7 @@
 import React, {lazy,Suspense,useEffect,useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
+import {HubMenu} from './components/HubMenu';
 import {EcoDetectiveQuest as EcoQuest} from './components/EcoDetectiveQuest';
 import {KitchenChemistryQuest} from './components/KitchenChemistryQuest';
 import {LAB_IMAGES} from './data/chemistryData';
@@ -19,7 +20,7 @@ function Hub(){
  {route!=='#code'&&<header className="quest-header sticky top-0 z-30 border-b no-print">
  <div className="quest-header-inner mx-auto w-full max-w-[1200px] px-3 sm:px-6 py-2 flex items-center justify-between">
   <a href="#" className="quest-brand min-w-0 no-underline"><span className="quest-brand-mark" aria-hidden="true">⚛</span><span className="quest-brand-copy"><strong>Chemistry Learning Hub</strong><small>{route==='#agro'?'Агрохімічна експедиція · Віртуальна лабораторія':route==='#eco'?'Екодетектив · Віртуальна лабораторія':route==='#kitchen'?'Прикладний квест · Побутова хімія':route==='#metals'?'Код металу · Віртуальна лабораторія':'Навчальні хімічні квести'}</small></span></a>
-  <a href="#" aria-current={mission?undefined:'page'} className="min-h-11 shrink-0 inline-flex items-center rounded-lg border border-white/30 px-3 text-xs sm:text-sm font-semibold text-white hover:bg-white/15">Усі квести</a>
+  <div className="quest-header-actions"><a href="#" aria-current={mission?undefined:'page'} className="quest-all-link">Усі квести</a><HubMenu inQuest={mission}/></div>
  </div></header>}
  <div hidden={route!=='#code'}>{route==='#code'&&<App/>}</div>
  <div hidden={route!=='#eco'} className="flex-1"><EcoQuest/></div>
