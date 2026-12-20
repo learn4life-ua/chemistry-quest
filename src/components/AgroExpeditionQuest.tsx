@@ -7,7 +7,6 @@ import {
   ClipboardCheck,
   Compass,
   Copy,
-  FileText,
   FlaskConical,
   HelpCircle,
   Lock,
@@ -37,7 +36,7 @@ const STAGES_META: Array<{ id: AgroStage; short: string; title: string }> = [
   { id: 3, short: 'Експеримент', title: '3. Віртуальні експерименти' },
   { id: 4, short: 'Розрахунки', title: '4. Хімічні розрахунки' },
   { id: 5, short: 'Інтерпретація', title: '5. Інтерпретація результатів' },
-  { id: 6, short: 'Звіт', title: '6. Аргументований звіт' },
+  { id: 6, short: 'Підсумки', title: '6. Підсумки експедиції' },
 ];
 
 const SCENARIO_CARDS: {id: AgroScenarioId; label: string; subtitle: string; alt: string}[] = [
@@ -59,13 +58,13 @@ const TONE_BADGE: Record<AgroReactionResult['tone'], string> = {
 
 const PH_BANDS = [
   { label: 'pH 4–5 (кислий)', color: '#EA580C' },
-  { label: 'pH 6,5–7,2 (нейтр.)', color: '#16A34A' },
-  { label: 'pH 8–9 (лужний)', color: '#0D9488' },
+  { label: 'pH ≈ 7 (майже нейтральне)', color: '#16A34A' },
+  { label: 'pH 8–9 (лужне)', color: '#0D9488' },
 ];
 
 function parseNumericInput(raw: string): number {
   const cleaned = raw.trim().replace(',', '.').replace(/\s+/g, '');
-  return Number(cleaned);
+  return cleaned && /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(cleaned) ? Number(cleaned) : NaN;
 }
 
 export const AgroExpeditionQuest: React.FC = () => {
@@ -101,7 +100,7 @@ export const AgroExpeditionQuest: React.FC = () => {
   const [violationsCount, setViolationsCount] = useState<number>(0);
   const [protocolWarning, setProtocolWarning] = useState<string | null>(null);
   const [observationText, setObservationText] = useState<string>(
-    'У чисту пробірку відібрано ґрунтову витяжку (Зразок Ґ). Оберіть метод дослідження праворуч.',
+    'У чисту пробірку відібрано пробу ґрунту (Зразок Ґ). Оберіть метод дослідження праворуч.',
   );
 
   // Stage 4: Chemical calculations
@@ -117,8 +116,7 @@ export const AgroExpeditionQuest: React.FC = () => {
   // Stage 6: Reasoned Report
   const [studentName, setStudentName] = useState<string>('');
   const [studentGroup, setStudentGroup] = useState<string>('');
-  const [studentConclusion, setStudentConclusion] = useState<string>('');
-  const [reportError, setReportError] = useState<string | null>(null);
+  const [firstScores, setFirstScores] = useState<Partial<Record<AgroStage, number>>>({});
   const [reportFinalized, setReportFinalized] = useState<boolean>(false);
   const [copied, setCopied] = useState<boolean>(false);
   const [totalMistakes, setTotalMistakes] = useState<number>(0);
@@ -139,6 +137,13 @@ export const AgroExpeditionQuest: React.FC = () => {
   };
 
   const scenario = AGRO_SCENARIOS[scenarioId];
+  const supplemental = scenarioId === 'steppe' ? [
+    {label:'Електропровідність насиченої ґрунтової витяжки (ECe, 25 °C)',valueText:'5,2 дСм/м; модельний результат, підтримує гіпотезу про засолення'},
+    {label:'Обмінний Натрій',valueText:'Не визначено; потрібен аналіз перед рішенням щодо гіпсування'}
+  ] : scenarioId === 'forest' ? [
+    {label:'Рухомий фосфор (модельний протокол)',valueText:'120 мг P₂O₅/кг (умовний орієнтир ≥100)'},
+    {label:'Обмінний калій (модельний протокол)',valueText:'150 мг K₂O/кг (умовний орієнтир ≥120)'}
+  ] : [];
   const selectedCard = SCENARIO_CARDS.find(c => c.id === scenarioId)!;
   const nextCard = SCENARIO_CARDS[(SCENARIO_CARDS.findIndex(c => c.id === scenarioId) + 1) % SCENARIO_CARDS.length];
   const reactionPhoto = activeReaction?.effect === 'gas' ? {id:'gas',label:'Виділення бульбашок газу'} :
@@ -171,7 +176,7 @@ export const AgroExpeditionQuest: React.FC = () => {
     setViolationsCount(0);
     setProtocolWarning(null);
     setObservationText(
-      'У чисту пробірку відібрано ґрунтову витяжку (Зразок Ґ). Оберіть метод дослідження праворуч.',
+      'У чисту пробірку відібрано пробу ґрунту (Зразок Ґ). Оберіть метод дослідження праворуч.',
     );
     setCalcInputs({});
     setCalcResults({});
@@ -179,11 +184,14 @@ export const AgroExpeditionQuest: React.FC = () => {
     setUsedHints([]);
     setInterpAnswers({});
     setInterpChecked(false);
-    setStudentConclusion('');
-    setReportError(null);
+    setFirstScores({});
     setReportFinalized(false);
     setCopied(false);
     setTotalMistakes(0);
+  };
+
+  const recordFirstScore = (stage: AgroStage, points: number) => {
+    setFirstScores(prev => prev[stage] === undefined ? {...prev, [stage]: points} : prev);
   };
 
   const maxUnlockedStage: AgroStage = Math.min(6, (completedStages.length + 1) as AgroStage) as AgroStage;
@@ -201,6 +209,7 @@ export const AgroExpeditionQuest: React.FC = () => {
   // Auto-mark Stage 3 done once sufficient soil + water measurements are collected
   useEffect(() => {
     if (stage3Ready && !completedStages.includes(3)) {
+      recordFirstScore(3, Math.max(0,2 - violationsCount));
       markStageDone(3);
     }
   }, [stage3Ready, completedStages]);
@@ -225,14 +234,16 @@ export const AgroExpeditionQuest: React.FC = () => {
               : 'Введіть числові відповіді для трьох розрахункових задач (спираючись на дані експерименту) та натисніть «Перевірити розрахунки».'
             : activeStage === 5
               ? completedStages.includes(5)
-                ? 'Результати коректно інтерпретовано! Переходьте до фінального етапу — формування аргументованого звіту.'
+                ? 'Результати коректно інтерпретовано! Переходьте до фінального етапу — підсумки експедиції.'
                 : 'Зіставте виміряні показники з умовними орієнтирами задачі, оберіть 3 діагностичні висновки та натисніть «Перевірити інтерпретацію».'
               : !reportFinalized
-                ? 'Сформулюйте власний аргументований висновок (спираючись на досліди й розрахунки) та натисніть «Сформувати аргументований звіт».'
+                ? 'Підсумковий звіт формується автоматично.'
                 : 'Агрохімічний звіт сформовано! Скопіюйте його або збережіть у PDF.';
 
   // Handlers for Stage 1
   const handleCheckScreening = () => {
+    if(completedStages.includes(1)) return;
+    recordFirstScore(1, scenario.screeningQuestions.filter(q=>q.options.some(o=>o.id===screeningAnswers[q.id] && o.correct)).length);
     setScreeningChecked(true);
     const allCorrect = scenario.screeningQuestions.every((q) => {
       const chosen = screeningAnswers[q.id];
@@ -249,6 +260,8 @@ export const AgroExpeditionQuest: React.FC = () => {
 
   // Handlers for Stage 2
   const handleCheckMethods = () => {
+    if(completedStages.includes(2)) return;
+    recordFirstScore(2, scenario.methodTasks.filter(task=>methodAnswers[task.id]===task.correctReagent).length / 2);
     setMethodChecked(true);
     const allCorrect = scenario.methodTasks.every((task) => methodAnswers[task.id] === task.correctReagent);
     if (allCorrect) {
@@ -281,7 +294,7 @@ export const AgroExpeditionQuest: React.FC = () => {
     resetTubeClean(true);
     setObservationText(
       sample === 'soil'
-        ? 'Взято чисту пробірку з ґрунтовою витяжкою (Зразок Ґ). Оберіть реагент праворуч.'
+        ? 'Взято чисту пробірку з пробою ґрунту (Зразок Ґ). Оберіть реагент праворуч.'
         : 'Взято чисту пробірку з поливною водою (Зразок В). Оберіть реагент праворуч.',
     );
   };
@@ -323,6 +336,7 @@ export const AgroExpeditionQuest: React.FC = () => {
 
   // Handlers for Stage 4
   const handleCheckCalcs = () => {
+    if(completedStages.includes(4)) return;
     const nextResults: Record<string, 'correct' | 'wrong'> = {};
     let wrongCount = 0;
     for (const task of scenario.calcTasks) {
@@ -334,6 +348,7 @@ export const AgroExpeditionQuest: React.FC = () => {
         wrongCount += 1;
       }
     }
+    recordFirstScore(4, scenario.calcTasks.length - wrongCount);
     setCalcResults(nextResults);
     if (wrongCount === 0) {
       labAudio.playSuccess();
@@ -346,6 +361,8 @@ export const AgroExpeditionQuest: React.FC = () => {
 
   // Handlers for Stage 5
   const handleCheckInterpretation = () => {
+    if(completedStages.includes(5)) return;
+    recordFirstScore(5, scenario.interpretationTasks.filter(q=>q.options.some(o=>o.id===interpAnswers[q.id] && o.correct)).length);
     setInterpChecked(true);
     const allCorrect = scenario.interpretationTasks.every((task) => {
       const chosen = interpAnswers[task.id];
@@ -360,20 +377,19 @@ export const AgroExpeditionQuest: React.FC = () => {
     }
   };
 
-  // Handlers for Stage 6
-  const handleFinalizeReport = () => {
-    setReportError(null);
-    if (studentConclusion.trim().length < 40 || studentConclusion.includes('…')) {
-      labAudio.playError();
-      setReportError(
-        'Напишіть розгорнутий аргументований висновок (щонайменше 40 символів), поєднавши експериментальні дані, розрахунки та рекомендацію для господарства.',
-      );
-      return;
+  // The final report is generated from verified decisions, not an extra writing task.
+  useEffect(() => {
+    if (activeStage === 6 && completedStages.includes(5) && !reportFinalized) {
+      markStageDone(6);
+      setReportFinalized(true);
+      labAudio.playSuccess();
     }
-    labAudio.playSuccess();
-    markStageDone(6);
-    setReportFinalized(true);
-  };
+  }, [activeStage, completedStages, reportFinalized]);
+
+  const verifiedDecisions = scenario.interpretationTasks.map(task => ({
+    prompt: task.prompt,
+    option: task.options.find(o => o.id === interpAnswers[task.id])
+  }));
 
   // Collect measured parameters from performed experiments
   const measuredItems = [
@@ -385,34 +401,42 @@ export const AgroExpeditionQuest: React.FC = () => {
       .filter((x): x is NonNullable<AgroReactionResult['measuredParam']> => Boolean(x)),
   ];
 
-  // Rubric grading for Stage 6
   const hintsUsedCount = usedHints.length;
-  const penalty = Math.min(100, totalMistakes * 3 + hintsUsedCount * 2);
-  const score100 = Math.max(0, 100 - penalty);
-  const score12 = Math.max(1, Math.min(12, Math.round((score100 / 100) * 12)));
-  const researcherRank =
-    score12 >= 11
-      ? 'Провідний агрохімік-експерт'
-      : score12 >= 9
-        ? 'Інженер-агрохімік'
-        : 'Учасник експедиції';
+  const scoring = [
+    {stage:1 as AgroStage,label:'Аналіз даних',max:2},
+    {stage:2 as AgroStage,label:'Добір методів',max:2},
+    {stage:3 as AgroStage,label:'Дотримання протоколу дослідів',max:2},
+    {stage:4 as AgroStage,label:'Розрахунки',max:3},
+    {stage:5 as AgroStage,label:'Інтерпретація',max:3}
+  ];
+  const rawScore = scoring.reduce((total, row) => total + (firstScores[row.stage] ?? 0),0);
+  const score100 = Math.round(rawScore / 12 * 100);
+  const score12 = Math.max(1, Math.round(rawScore));
+  const researcherRank = score12 >= 11 ? 'Провідний агрохімік-експерт' : score12 >= 9 ? 'Інженер-агрохімік' : 'Учасник експедиції';
 
   const handleCopyReport = async () => {
     const lines = [
       `ЗВІТ АГРОХІМІЧНОЇ ЕКСПЕДИЦІЇ (${scenario.code} · ${scenario.region})`,
       `Студент(ка): ${studentName || 'Не вказано'} | Клас / Група: ${studentGroup || 'Не вказано'}`,
       `Культура: ${scenario.cropName} | Об’єкт: ${scenario.plotName}`,
-      `Автоматична оцінка виконання (висновок оцінює викладач): ${score12}/12 балів (${score100}%) | Звання: ${researcherRank}`,
+      `Навчальний результат: ${score12}/12 балів (${score100}%) | Звання: ${researcherRank}`,
       `Проведено дослідів: ${experimentCount} | Порушень чистоти проб: ${violationsCount} | Помилок перевірки: ${totalMistakes}`,
       '',
       'Виміряні показники ґрунту й води:',
       ...measuredItems.map((m) => `• ${m.label}: ${m.valueText}`),
+      ...supplemental.map(m=>`• Додатковий протокол: ${m.label}: ${m.valueText}`),
       '',
       'Підтверджені хімічні розрахунки:',
       ...scenario.calcTasks.map((c) => `• ${c.title}: ${c.solutionText}`),
       '',
-      'Аргументований висновок студента:',
-      studentConclusion.trim(),
+      'Підтверджені рішення:',
+      ...verifiedDecisions.map(d => `• ${d.prompt} ${d.option?.label ?? ''}`),
+      '',
+      'Бали за першою перевіркою:',
+      ...scoring.map(row=>`${row.label}: ${firstScores[row.stage] ?? 0}/${row.max}`),
+      'Підказки не знижують бал.',
+      'Резюме навчального випадку:',
+      scenario.modelConclusion,
     ];
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -641,8 +665,10 @@ export const AgroExpeditionQuest: React.FC = () => {
                           <button
                             key={opt.id}
                             type="button"
+                            disabled={completedStages.includes(1)}
                             onClick={() => {
                               labAudio.playClink();
+                              if(completedStages.includes(1)) return;
                               setScreeningAnswers((prev) => ({ ...prev, [q.id]: opt.id }));
                               setScreeningChecked(false);
                             }}
@@ -676,6 +702,7 @@ export const AgroExpeditionQuest: React.FC = () => {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
+                  disabled={completedStages.includes(1) || scenario.screeningQuestions.some(q=>!screeningAnswers[q.id])}
                   onClick={handleCheckScreening}
                   className="px-4 py-2.5 bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold rounded-lg transition-colors"
                 >
@@ -736,6 +763,7 @@ export const AgroExpeditionQuest: React.FC = () => {
                     <select
                       id={`method-${task.id}`}
                       value={chosen}
+                      disabled={completedStages.includes(2)}
                       onChange={(e) => {
                         setMethodAnswers((prev) => ({
                           ...prev,
@@ -766,6 +794,7 @@ export const AgroExpeditionQuest: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
+              disabled={completedStages.includes(2) || scenario.methodTasks.some(q=>!methodAnswers[q.id])}
               onClick={handleCheckMethods}
               className="px-4 py-2.5 bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold rounded-lg transition-colors inline-flex items-center gap-1.5"
             >
@@ -801,7 +830,7 @@ export const AgroExpeditionQuest: React.FC = () => {
                     [
                       {
                         key: 'soil' as AgroSampleKey,
-                        title: 'Ґрунтова витяжка',
+                        title: 'Проба ґрунту',
                         sub: `Зразок Ґ · Проб: ${soilTestsDone}/5`,
                         fill: '#D6D3D1',
                       },
@@ -880,6 +909,13 @@ export const AgroExpeditionQuest: React.FC = () => {
                   </span>
                 </div>
 
+                <details className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-700">
+                  <summary className="cursor-pointer font-semibold">Підготовка проби та методика</summary>
+                  <p className="mt-2">Симулятор автоматично готує окремі проби: ґрунтовий матеріал для карбонатної проби з HCl; витяжку для інших методів. Для AgNO₃ пробу попередньо підкислено HNO₃, не HCl. Кольори нітрат-тесту умовні; pH, твердість і концентрації отримано з окремих модельних вимірювань. Реактиви застосовують лише у віртуальній лабораторії.</p>
+                </details>
+                {activeReaction && tubeUsedBy === 'hcl' && activeSample === 'soil' && <p className="text-xs text-slate-700">Підготовлена окрема проба ґрунтового матеріалу; не прозора витяжка.</p>}
+                {activeReaction && tubeUsedBy === 'agno3' && <p className="text-xs text-slate-700">Підготовлена окрема проба: модельне підкислення HNO₃, потім AgNO₃.</p>}
+                {activeReaction && tubeUsedBy === 'nitrate' && <div className="text-xs text-slate-700 space-y-1"><strong>Умовна шкала нітрат-тесту симулятора</strong><div className="grid grid-cols-3 gap-1 text-center"><span className="bg-blue-50 rounded p-1">Слабка</span><span className="bg-blue-200 rounded p-1">Середня</span><span className="bg-blue-900 text-white rounded p-1">Інтенсивна</span></div><p>Інтенсивність лише орієнтовна; числовий результат - окремий калібрований аналіз.</p></div>}
                 {/* Animated SVG Reaction Tube */}
                 <div className="flex justify-center py-1">
                   <svg
@@ -921,6 +957,9 @@ export const AgroExpeditionQuest: React.FC = () => {
                       }
                     />
 
+                    {activeSample === 'soil' && tubeUsedBy === 'hcl' && (
+                      <g><path d="M86 153 Q99 146 112 155 Q124 148 134 155 L134 162 Q134 176 110 176 Q86 176 86 162 Z" fill={scenarioId==='polissia'?'#C1A681':'#69513B'} stroke="#80674D"/>{[0,1,2,3,4,5].map(i=><circle key={i} cx={92+i*7} cy={157+(i%3)*3} r="2" fill="#977C61"/>)}</g>
+                    )}
                     {/* White curdy / carbonate precipitate */}
                     {activeReaction?.effect === 'precipitate-white' && (
                       <path
@@ -1101,8 +1140,8 @@ export const AgroExpeditionQuest: React.FC = () => {
                   <tr className="border-b border-slate-200 text-left text-xs text-slate-500">
                     <th className="py-2.5 px-3 font-semibold">Зразок</th>
                     <th className="py-2.5 px-3 font-semibold">pH-індикатор</th>
-                    <th className="py-2.5 px-3 font-semibold">10% HCl (CO₃²⁻)</th>
-                    <th className="py-2.5 px-3 font-semibold">AgNO₃ (Cl⁻)</th>
+                    <th className="py-2.5 px-3 font-semibold">HCl (CO₃²⁻)</th>
+                    <th className="py-2.5 px-3 font-semibold">HNO₃ + AgNO₃ (Cl⁻)</th>
                     <th className="py-2.5 px-3 font-semibold">Na₂CO₃ (Ca²⁺/Mg²⁺)</th>
                     <th className="py-2.5 px-3 font-semibold">Нітрат-тест (NO₃⁻)</th>
                   </tr>
@@ -1198,6 +1237,7 @@ export const AgroExpeditionQuest: React.FC = () => {
                       type="text"
                       inputMode="decimal"
                       value={calcInputs[task.id] ?? ''}
+                      disabled={completedStages.includes(4)}
                       onChange={(e) => {
                         setCalcInputs((prev) => ({ ...prev, [task.id]: e.target.value }));
                         setCalcResults((prev) => ({ ...prev, [task.id]: undefined }));
@@ -1233,6 +1273,7 @@ export const AgroExpeditionQuest: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
+              disabled={completedStages.includes(4) || scenario.calcTasks.some(q=>!calcInputs[q.id]?.trim())}
               onClick={handleCheckCalcs}
               className="px-4 py-2.5 bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold rounded-lg inline-flex items-center gap-1.5"
             >
@@ -1261,10 +1302,10 @@ export const AgroExpeditionQuest: React.FC = () => {
           <div>
             <p className="text-xs text-slate-500">Етап 5 із 6</p>
             <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-950">
-              Інтерпретація результатів та вибір меліорації
+              Інтерпретація результатів та вибір рішення
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Зіставте отримані експериментальні дані з вимогами культури ({scenario.cropName}) і сформуйте правильний
+              Зіставте отримані експериментальні дані з умовними орієнтирами задачі для ({scenario.cropName}) і сформуйте правильний
               діагноз та план дій.
             </p>
           </div>
@@ -1286,16 +1327,17 @@ export const AgroExpeditionQuest: React.FC = () => {
                     }`}
                   >
                     {m.status === 'critical'
-                      ? 'Критичне відхилення'
+                      ? 'Відхилення від орієнтира'
                       : m.status === 'warning'
                         ? 'Потребує уваги'
-                        : 'У межах орієнтира'}
+                        : 'Без виявленого відхилення'}
                   </div>
                 </div>
               ))}
             </div>
           )}
 
+          {supplemental.length > 0 && <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-2"><h3 className="text-sm font-semibold">Додатковий модельний лабораторний протокол</h3>{supplemental.map(m=><p key={m.label} className="text-sm text-slate-700"><strong>{m.label}:</strong> {m.valueText}</p>)}</div>}
           {/* 3 Interpretation Tasks */}
           <div className="space-y-4">
             {scenario.interpretationTasks.map((task) => {
@@ -1311,8 +1353,10 @@ export const AgroExpeditionQuest: React.FC = () => {
                         <button
                           key={opt.id}
                           type="button"
+                          disabled={completedStages.includes(5)}
                           onClick={() => {
                             labAudio.playClink();
+                            if(completedStages.includes(5)) return;
                             setInterpAnswers((prev) => ({ ...prev, [task.id]: opt.id }));
                             setInterpChecked(false);
                           }}
@@ -1347,6 +1391,7 @@ export const AgroExpeditionQuest: React.FC = () => {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <button
               type="button"
+              disabled={completedStages.includes(5) || scenario.interpretationTasks.some(q=>!interpAnswers[q.id])}
               onClick={handleCheckInterpretation}
               className="px-4 py-2.5 bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold rounded-lg"
             >
@@ -1358,7 +1403,7 @@ export const AgroExpeditionQuest: React.FC = () => {
                 onClick={() => setActiveStage(6)}
                 className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg inline-flex items-center gap-1.5"
               >
-                <span>Перейти до етапу 6: Аргументований звіт</span>
+                <span>Перейти до етапу 6: Підсумки експедиції</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}
@@ -1374,11 +1419,10 @@ export const AgroExpeditionQuest: React.FC = () => {
           <div>
             <p className="text-xs text-slate-500">Етап 6 із 6</p>
             <h2 className="font-serif text-xl sm:text-2xl font-semibold text-slate-950">
-              Формування аргументованого звіту експедиції
+              Підсумки експедиції
             </h2>
             <p className="text-sm text-slate-600 mt-1">
-              Заповніть реквізити й сформулюйте короткий аргументований висновок, поєднавши результати аналізів,
-              хімічні розрахунки та рекомендацію для господарства.
+              Звіт сформовано за вашими підтвердженими результатами. За бажанням заповніть ім’я та групу, скопіюйте або збережіть звіт у PDF.
             </p>
           </div>
 
@@ -1401,53 +1445,6 @@ export const AgroExpeditionQuest: React.FC = () => {
             />
           </div>
 
-          <div className="space-y-2.5 no-print">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <label htmlFor="agro-conclusion" className="text-sm font-semibold text-slate-900">
-                Ваш аргументований висновок і рекомендація
-              </label>
-              <button
-                type="button"
-                onClick={() => {
-                  const snippet = 'Проблема ґрунту: …\nДокази з аналізу ґрунту і води: …\nРезультати розрахунків: …\nРекомендації та їх обґрунтування: …';
-                  setStudentConclusion(snippet);
-                  setReportError(null);
-                }}
-                className="text-xs font-medium text-sky-800 hover:underline"
-              >
-                Вставити план висновку
-              </button>
-            </div>
-            <textarea
-              id="agro-conclusion"
-              rows={4}
-              value={studentConclusion}
-              onChange={(e) => {
-                setStudentConclusion(e.target.value);
-                setReportError(null);
-              }}
-              placeholder="Опишіть головну хімічну проблему ґрунту й води, наведіть цифри з дослідів і розрахунків та обґрунтуйте план меліорації..."
-              className="w-full p-3.5 text-sm bg-white border border-slate-300 rounded-lg focus:border-sky-600 focus:outline-none leading-relaxed"
-            />
-          </div>
-
-          {reportError && (
-            <div role="alert" className="p-3.5 rounded-lg bg-amber-50 border border-amber-300 text-sm text-amber-950">
-              {reportError}
-            </div>
-          )}
-
-          <div className="no-print">
-            <button
-              type="button"
-              onClick={handleFinalizeReport}
-              className="px-5 py-2.5 bg-sky-700 hover:bg-sky-800 text-white text-sm font-semibold rounded-lg inline-flex items-center gap-2"
-            >
-              <FileText className="w-4 h-4" />
-              Сформувати аргументований звіт
-            </button>
-          </div>
-
           {/* Final Graded Agrochemical Report */}
           {reportFinalized && (
             <div className="p-5 sm:p-6 rounded-xl border border-emerald-600 bg-emerald-50/35 space-y-5">
@@ -1457,9 +1454,9 @@ export const AgroExpeditionQuest: React.FC = () => {
                     Експедиція {scenario.code} · {scenario.region} · Звання: {researcherRank}
                   </p>
                   <h3 className="font-serif text-xl sm:text-2xl font-semibold text-slate-950 mt-0.5">
-                    Автоматична оцінка виконання: {score12}/12 балів ({score100}%)
+                    Навчальний результат: {score12}/12 балів ({score100}%)
                   </h3>
-                  <p className="text-xs text-slate-600 mt-1">Аргументований висновок оцінює викладач.</p>
+                  <p className="text-xs text-slate-600 mt-1">Бали за першу перевірку; після виправлення помилок усі завдання зараховуються як виконані. Підказки не знижують бал.</p>
                   <p className="text-xs text-slate-600 mt-1 font-mono tabular-nums">
                     Дослідник: {studentName || 'Не вказано'} · {studentGroup || 'Група не вказана'} · Дослідів:{' '}
                     {experimentCount} · Помилок: {totalMistakes} · Підказок формул: {hintsUsedCount}
@@ -1512,6 +1509,7 @@ export const AgroExpeditionQuest: React.FC = () => {
                         <strong>{m.label}:</strong> <span className="font-mono">{m.valueText}</span>
                       </li>
                     ))}
+                    {supplemental.map(m=><li key={m.label}><strong>{m.label}:</strong> {m.valueText}</li>)}
                   </ul>
                 </div>
 
@@ -1530,16 +1528,20 @@ export const AgroExpeditionQuest: React.FC = () => {
                 </div>
               </div>
 
-              {/* Student Conclusion vs Expert Model */}
               <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-3">
-                <div>
-                  <div className="text-xs font-semibold text-sky-800">Аргументований висновок дослідника</div>
-                  <p className="text-sm text-slate-800 mt-1 leading-relaxed">{studentConclusion}</p>
-                </div>
+                <h3 className="text-sm font-semibold text-slate-900">Підтверджені рішення</h3>
+                <ul className="space-y-2 text-sm text-slate-700">
+                  {verifiedDecisions.map(d=><li key={d.prompt} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0 mt-1"/><span>{d.option?.label}</span></li>)}
+                </ul>
                 <div className="pt-3 border-t border-slate-100">
-                  <div className="text-xs font-semibold text-slate-500">Еталонне агрохімічне резюме для самоперевірки</div>
-                  <p className="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">{scenario.modelConclusion}</p>
+                  <h3 className="text-sm font-semibold text-slate-900">Резюме навчального випадку</h3>
+                  <p className="text-sm text-slate-700 mt-1 leading-relaxed">{scenario.modelConclusion}</p>
                 </div>
+              </div>
+              <div className="bg-white border border-slate-200 rounded-lg p-4 space-y-2">
+                <h3 className="text-sm font-semibold text-slate-900">Як сформовано результат</h3>
+                {scoring.map(row => <div key={row.stage} className="flex justify-between gap-3 text-sm text-slate-700"><span>{row.label}</span><strong>{(firstScores[row.stage] ?? 0).toLocaleString('uk-UA')}/{row.max}</strong></div>)}
+                <p className="text-xs text-slate-600">За 4 методичні завдання - по 0,5 бала; за порушення чистоти проби - мінус 1 бал із 2 за протокол до завершення обов’язкових дослідів. Підказки доступні без штрафу. Підсумок округлюється до цілого бала.</p>
               </div>
 
               <div className="flex flex-wrap gap-2.5 no-print">
