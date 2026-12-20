@@ -301,3 +301,30 @@ html.hub-menu-open{overflow:hidden}
  .hub-menu-trigger{padding:.4rem .45rem}
 }
 @media print{.hub-menu-dialog{display:none!important}}
+
+/* Catalog layout: no flex aspect-ratio dependence for images on mobile. */
+.quest-catalog { min-width:0; scroll-margin-top:96px; }
+.quest-catalog-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:stretch; }
+.quest-catalog-card { display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:auto 1fr; min-width:0; width:100%; height:auto; isolation:isolate; }
+.quest-catalog-media { width:100%; min-width:0; position:relative; padding-top:56.25%; overflow:hidden; background:#e8e9f5; }
+.quest-catalog-card .quest-catalog-image { position:absolute; inset:0; display:block; width:100%; height:100%; min-height:0; max-height:none; object-fit:cover; }
+.quest-catalog-copy { display:flex; flex-direction:column; align-items:flex-start; gap:12px; min-width:0; padding:24px; overflow-wrap:anywhere; }
+.quest-catalog-copy > h3 { line-height:1.26; }
+.quest-catalog-copy > span:last-child { margin-top:auto; max-width:100%; white-space:normal; }
+@media(min-width:768px) {
+ .quest-catalog-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .quest-catalog-card.agro-catalog-card { grid-column:1/-1; grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:1fr; }
+ .agro-catalog-card .quest-catalog-media { padding-top:55%; min-height:280px; }
+ .agro-catalog-card .quest-catalog-copy { padding:32px; justify-content:center; }
+ .agro-catalog-card .quest-catalog-copy > span:last-child { margin-top:3px; }
+}
+@media(max-width:767px) {
+ .quest-catalog-card { transform:none!important; }
+ .quest-catalog-copy { padding:18px; gap:10px; }
+ .quest-catalog-copy > h3 { font-size:1.375rem; }
+ .quest-catalog-grid { gap:20px; }
+}
+.quest-catalog-meta { display:flex; flex-direction:column; gap:5px; width:100%; min-width:0; line-height:1.5; }
+.quest-catalog-facts { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:center; }
+.quest-catalog-facts > span { display:block; flex:0 0 auto; white-space:nowrap; line-height:1.5; }
+.quest-catalog-level { margin:0; line-height:1.5; }

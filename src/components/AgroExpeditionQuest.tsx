@@ -454,7 +454,7 @@ export const AgroExpeditionQuest: React.FC = () => {
         <div className="agro-hero-grid">
           <div className="space-y-3 min-w-0 flex flex-col justify-center">
             <div className="text-xs font-semibold text-sky-800 flex flex-wrap items-center gap-2">
-              <span>Агрохімія · 6 етапів</span>
+              <span>Місія 05 · Агрохімія · 6 етапів</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono">{scenario.code}</span>
               <span aria-hidden="true">·</span>
