@@ -239,3 +239,19 @@
 .agro-action-guide { scroll-margin-top: 100px; }
 .agro-quest select, .agro-quest input, .agro-quest textarea { min-width:0; max-width:100%; }
 .agro-quest .agro-scenario-switch button[aria-pressed="true"] { box-shadow:0 0 0 1px #a58aff; color:#4e31d5; font-weight:700; }
+
+.agro-quest .agro-scenario-switch { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; width:100%; }
+.agro-quest .agro-region-card { display:flex; flex-direction:column; border:1px solid #ddd6ee; background:#fff; border-radius:14px; overflow:hidden; color:#1f2937; transition:box-shadow .2s,border-color .2s; }
+.agro-region-card img { display:block; width:100%; height:112px; object-fit:cover; object-position:center 48%; }
+.agro-region-copy { display:flex; flex-direction:column; gap:3px; padding:12px; width:100%; }
+.agro-region-copy strong { font-size:14px; line-height:1.25; }
+.agro-region-copy small { font-size:12px; font-weight:400; color:#526174; line-height:1.4; }
+.agro-region-card:hover { border-color:#8b71e9; }
+.agro-quest .agro-region-card[aria-pressed="true"] { border-color:#6d4df6; box-shadow:0 0 0 2px #6d4df6; }
+.agro-reaction-photo { display:grid; grid-template-columns:100px minmax(0,1fr); align-items:center; }
+.agro-reaction-photo img { width:100%; height:120px; object-fit:contain; background:#e2e8f0; }
+@media(max-width:640px) {
+ .agro-quest .agro-scenario-switch { grid-template-columns:1fr; gap:8px; }
+ .agro-quest .agro-region-card { flex-direction:row; align-items:center; }
+ .agro-region-card img { width:100px; height:82px; flex-shrink:0; }
+}

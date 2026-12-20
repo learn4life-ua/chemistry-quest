@@ -40,6 +40,13 @@ const STAGES_META: Array<{ id: AgroStage; short: string; title: string }> = [
   { id: 6, short: 'Звіт', title: '6. Аргументований звіт' },
 ];
 
+const SCENARIO_CARDS: {id: AgroScenarioId; label: string; subtitle: string; alt: string}[] = [
+  {id:'polissia', label:'Полісся', subtitle:'Озима пшениця · кислий ґрунт', alt:'Пшеничне поле, піщаний ґрунт і криниця на Поліссі'},
+  {id:'forest', label:'Лісостеп · Полтавщина', subtitle:'Соняшник · чорнозем', alt:'Соняшникове поле Полтавщини й темний чорнозем'},
+  {id:'steppe', label:'Степ · Причорномор’я', subtitle:'Кукурудза · засолення', alt:'Кукурудзяне поле з білим сольовим нальотом на ґрунті'},
+];
+const agroImage = (name: string) => `${import.meta.env.BASE_URL}src/assets/images/agro-${name}.webp`;
+
 const TONE_BADGE: Record<AgroReactionResult['tone'], string> = {
   neutral: 'bg-slate-100 text-slate-700 border-slate-200',
   acid: 'bg-orange-100 text-orange-950 border-orange-300',
@@ -132,6 +139,12 @@ export const AgroExpeditionQuest: React.FC = () => {
   };
 
   const scenario = AGRO_SCENARIOS[scenarioId];
+  const selectedCard = SCENARIO_CARDS.find(c => c.id === scenarioId)!;
+  const nextCard = SCENARIO_CARDS[(SCENARIO_CARDS.findIndex(c => c.id === scenarioId) + 1) % SCENARIO_CARDS.length];
+  const reactionPhoto = activeReaction?.effect === 'gas' ? {id:'gas',label:'Виділення бульбашок газу'} :
+    activeReaction?.effect === 'precipitate-white' ? {id:'precipitate',label:'Утворення білого осаду'} :
+    activeReaction?.effect === 'indicator' && activeReaction.tone === 'acid' ? {id:'acid',label:'Кисле середовище: оранжевий індикатор'} :
+    activeReaction?.effect === 'indicator' && activeReaction.tone === 'ok' ? {id:'neutral',label:'Близьке до нейтрального середовище: зелений індикатор'} : null;
 
   const markStageDone = (stage: AgroStage) => {
     setCompletedStages((prev) => (prev.includes(stage) ? prev : [...prev, stage].sort((a, b) => a - b)));
@@ -179,8 +192,8 @@ export const AgroExpeditionQuest: React.FC = () => {
   const soilTestsDone = Object.keys(journal.soil).length;
   const waterTestsDone = Object.keys(journal.water).length;
   // Require the actual evidence necessary for each scenario, not arbitrary tests.
-  const requiredSoil: AgroReagentKey[] = scenarioId === 'polissia' ? ['indicator','hcl'] : ['indicator','hcl','agno3'];
-  const requiredWater: AgroReagentKey[] = scenarioId === 'polissia' ? ['indicator','nitrate','na2co3'] : ['indicator','agno3','na2co3'];
+  const requiredSoil: AgroReagentKey[] = scenarioId === 'polissia' ? ['indicator','hcl'] : scenarioId === 'forest' ? ['indicator','hcl','nitrate'] : ['indicator','hcl','agno3'];
+  const requiredWater: AgroReagentKey[] = scenarioId !== 'steppe' ? ['indicator','nitrate','na2co3'] : ['indicator','agno3','na2co3'];
   const missingSoil = requiredSoil.filter(key => !journal.soil[key]);
   const missingWater = requiredWater.filter(key => !journal.water[key]);
   const stage3Ready = missingSoil.length === 0 && missingWater.length === 0;
@@ -213,7 +226,7 @@ export const AgroExpeditionQuest: React.FC = () => {
             : activeStage === 5
               ? completedStages.includes(5)
                 ? 'Результати коректно інтерпретовано! Переходьте до фінального етапу — формування аргументованого звіту.'
-                : 'Зіставте виміряні показники з нормами культури, оберіть 3 діагностичні висновки та натисніть «Перевірити інтерпретацію».'
+                : 'Зіставте виміряні показники з умовними орієнтирами задачі, оберіть 3 діагностичні висновки та натисніть «Перевірити інтерпретацію».'
               : !reportFinalized
                 ? 'Сформулюйте власний аргументований висновок (спираючись на досліди й розрахунки) та натисніть «Сформувати аргументований звіт».'
                 : 'Агрохімічний звіт сформовано! Скопіюйте його або збережіть у PDF.';
@@ -429,7 +442,7 @@ export const AgroExpeditionQuest: React.FC = () => {
             <p className="text-sm text-slate-600 max-w-3xl leading-relaxed">
               Дослідіть два модельні зразки - ґрунт і поливну воду. Оберіть методи аналізу, проведіть віртуальні проби, виконайте розрахунки та обґрунтуйте рішення для господарства.
             </p>
-            <p className="text-xs text-slate-600">Навчальна модель: дані умовні, якісні реакції не замінюють кількісного лабораторного аналізу. Досліди лише в симуляторі.</p>
+            <p className="text-xs text-slate-600">Навчальна модель: всі дані й критерії умовні, не є нормативами придатності води; якісні реакції не замінюють кількісного лабораторного аналізу. Досліди лише в симуляторі.</p>
             <div className="flex flex-wrap items-center gap-2 no-print">
             <button
               type="button"
@@ -447,33 +460,20 @@ export const AgroExpeditionQuest: React.FC = () => {
         {/* Scenario Switcher + 6-Stage Stepper */}
         <div className="pt-4 border-t border-slate-100 space-y-4 no-print">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="agro-scenario-switch p-1 bg-white/70 rounded-lg">
-              <button
-                type="button"
-                aria-pressed={scenarioId === 'polissia'}
-                onClick={() => { if (scenarioId !== 'polissia' && (completedStages.length === 0 && Object.keys(screeningAnswers).length === 0 || window.confirm('Змінити сценарій? Поточний прогрес буде скинуто.'))) resetExpedition('polissia'); }}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  scenarioId === 'polissia'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Варіант А: Полісся (кислий ґрунт + NO₃⁻)
-              </button>
-              <button
-                type="button"
-                aria-pressed={scenarioId === 'steppe'}
-                onClick={() => { if (scenarioId !== 'steppe' && (completedStages.length === 0 && Object.keys(screeningAnswers).length === 0 || window.confirm('Змінити сценарій? Поточний прогрес буде скинуто.'))) resetExpedition('steppe'); }}
-                className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap ${
-                  scenarioId === 'steppe'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
-                }`}
-              >
-                Варіант Б: Причорномор’я (засолення + тверда вода)
-              </button>
+            <div className="w-full space-y-2">
+              <h2 className="text-sm font-semibold text-slate-800">Оберіть регіон експедиції</h2>
+              <div className="agro-scenario-switch">
+                {SCENARIO_CARDS.map(card => (
+                  <button key={card.id} type="button" data-scenario={card.id}
+                    aria-pressed={scenarioId === card.id}
+                    onClick={() => { if (scenarioId !== card.id && ((completedStages.length === 0 && Object.keys(screeningAnswers).length === 0) || window.confirm('Змінити сценарій? Поточний прогрес буде скинуто.'))) resetExpedition(card.id); }}
+                    className="agro-region-card">
+                    <img src={agroImage(card.id)} alt={card.alt} />
+                    <span className="agro-region-copy"><strong>{card.label}</strong><small>{card.subtitle}</small></span>
+                  </button>
+                ))}
+              </div>
             </div>
-
             <span className="text-xs text-slate-500 font-mono tabular-nums">
               Завершено етапів: <strong className="text-slate-900">{completedStages.length}/6</strong>
             </span>
@@ -547,85 +547,25 @@ export const AgroExpeditionQuest: React.FC = () => {
               {scenario.fieldSummary}
             </p>
 
-            {/* Clean Scientific Field Profile Diagram + Passports */}
+            <details className="rounded-lg border border-slate-200 bg-white p-3 text-xs sm:text-sm text-slate-700">
+              <summary className="cursor-pointer font-semibold text-slate-800">Методичні орієнтири та український контекст</summary>
+              <p className="mt-2">Усі числові критерії в квесті умовні. У практиці придатність зрошувальної води залежить від її складу, властивостей ґрунту й культури. Окремий показник не є достатнім для висновку.</p>
+              <ul className="mt-2 list-disc pl-5 space-y-1">
+                <li><a className="text-sky-800 underline" href="https://online.budstandart.com/ua/catalog/doc-page.html?id_doc=62381" target="_blank" rel="noreferrer">ДСТУ 2730:2015 - агрономічні критерії якості води для зрошення</a></li>
+                <li><a className="text-sky-800 underline" href="https://online.budstandart.com/ua/catalog/doc-page.html?id_doc=118660" target="_blank" rel="noreferrer">ДСТУ 7286:2012 - екологічні критерії</a></li>
+                <li><a className="text-sky-800 underline" href="https://journals.pdau.edu.ua/visnyk/article/download/1189/1642/3075" target="_blank" rel="noreferrer">Дослідження чорнозему типового (ПДАУ)</a></li>
+              </ul>
+            </details>
+            {/* Regional photograph and sample passports */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-              {/* Inline SVG Field Cross-Section */}
-              <div className="lg:col-span-5 bg-[#F7F9FB] border border-slate-200 rounded-xl p-4 flex flex-col justify-between space-y-3">
-                <div className="text-xs font-semibold text-slate-600">
-                  Схема відбору проб ({scenario.region})
-                </div>
-                <svg viewBox="0 0 360 190" className="w-full h-auto" aria-label="Схема профілю ділянки та водозабору">
-                  {/* Sky */}
-                  <rect x="0" y="0" width="360" height="72" rx="6" fill="#F0F9FF" />
-                  {/* Farmland topsoil */}
-                  <path
-                    d="M0 72 Q120 62 230 74 L360 66 L360 118 L0 118 Z"
-                    fill={scenarioId === 'polissia' ? '#D6D3D1' : '#A8A29E'}
-                  />
-                  {/* Subsoil & aquifer */}
-                  <rect x="0" y="118" width="360" height="36" fill="#E7E5E4" />
-                  <rect x="0" y="154" width="360" height="36" rx="4" fill="#BAE6FD" />
-
-                  {/* Crop plants on field */}
-                  {[42, 68, 94, 120].map((x) => (
-                    <g key={x}>
-                      <line x1={x} y1="70" x2={x} y2="48" stroke="#15803D" strokeWidth="2.2" />
-                      <path d={`M${x} 58 Q${x - 8} 52 ${x - 10} 56`} fill="none" stroke="#16A34A" strokeWidth="1.6" />
-                      <path d={`M${x} 54 Q${x + 8} 48 ${x + 10} 52`} fill="none" stroke="#16A34A" strokeWidth="1.6" />
-                    </g>
-                  ))}
-
-                  {/* Soil Sample Marker */}
-                  <rect x="52" y="76" width="60" height="22" rx="4" fill="#FFFFFF" stroke="#0369A1" strokeWidth="1.5" />
-                  <text x="82" y="90" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F172A">
-                    Зразок Ґ
-                  </text>
-
-                  {/* Well / Borehole */}
-                  <rect x="200" y="54" width="24" height="114" fill="#FFFFFF" stroke="#475569" strokeWidth="2" />
-                  <rect x="202" y="142" width="20" height="24" fill="#38BDF8" />
-                  <rect x="182" y="110" width="60" height="22" rx="4" fill="#FFFFFF" stroke="#0369A1" strokeWidth="1.5" />
-                  <text x="212" y="124" textAnchor="middle" fontSize="10" fontWeight="700" fill="#0F172A">
-                    Зразок В
-                  </text>
-
-                  {/* Risk source (Farm vs Saline Aquifer) */}
-                  {scenarioId === 'polissia' ? (
-                    <g>
-                      <polygon points="274,48 312,26 350,48" fill="#B45309" />
-                      <rect x="282" y="48" width="60" height="22" fill="#FEF3C7" stroke="#92400E" strokeWidth="1.5" />
-                      <text x="312" y="62" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#78350F">
-                        Ферма (60 м)
-                      </text>
-                      {/* Seepage arrows */}
-                      <path
-                        d="M292 74 Q266 106 228 148"
-                        fill="none"
-                        stroke="#DC2626"
-                        strokeWidth="1.8"
-                        strokeDasharray="4 3"
-                      />
-                    </g>
-                  ) : (
-                    <g>
-                      <rect x="256" y="158" width="96" height="22" rx="4" fill="#FEF3C7" stroke="#B45309" strokeWidth="1.2" />
-                      <text x="304" y="172" textAnchor="middle" fontSize="9" fontWeight="700" fill="#92400E">
-                        Солонуватий горизонт
-                      </text>
-                      <line x1="252" y1="168" x2="226" y2="160" stroke="#B45309" strokeWidth="1.6" strokeDasharray="3 2" />
-                    </g>
-                  )}
-
-                  <text x="12" y="176" fontSize="9.5" fontWeight="600" fill="#0369A1">
-                    Водоносний горизонт
-                  </text>
-                </svg>
-                <div className="text-xs text-slate-600">
-                  <strong>Орієнтири норми ({scenario.cropName}):</strong> {scenario.cropRequirements.phRange} ·
-                  Твердість {scenario.cropRequirements.hardnessMax} · NO₃⁻ {scenario.cropRequirements.nitratesMax} ·
-                  Cl⁻ {scenario.cropRequirements.chloridesMax}
-                </div>
-              </div>
+              <figure className="lg:col-span-5 bg-[#F7F9FB] border border-slate-200 rounded-xl overflow-hidden flex flex-col">
+                <img src={agroImage(scenarioId)} alt={selectedCard.alt} className="w-full aspect-[4/3] object-cover" />
+                <figcaption className="p-4 space-y-2 text-xs text-slate-600">
+                  <strong className="block text-sm text-slate-800">{scenario.region}</strong>
+                  <p>Умовна навчальна ділянка. Візуальні ознаки допомагають сформулювати гіпотезу, але не замінюють аналізу.</p>
+                  <p><strong>Орієнтири задачі ({scenario.cropName}):</strong> {scenario.cropRequirements.phRange} · Твердість {scenario.cropRequirements.hardnessMax} · NO₃⁻ {scenario.cropRequirements.nitratesMax} · Cl⁻ {scenario.cropRequirements.chloridesMax}.</p>
+                </figcaption>
+              </figure>
 
               {/* Sample Passports */}
               <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1022,6 +962,19 @@ export const AgroExpeditionQuest: React.FC = () => {
                   </svg>
                 </div>
 
+                {reactionPhoto && (
+                  <figure className="agro-reaction-photo rounded-lg border border-slate-200 bg-white overflow-hidden">
+                    <img src={agroImage('reaction-'+reactionPhoto.id)} alt={reactionPhoto.label} />
+                    <figcaption className="p-3 text-xs text-slate-700"><strong>Типова візуальна ознака</strong><p className="mt-1">{reactionPhoto.label}. Ілюстрація явища, не числове вимірювання.</p></figcaption>
+                  </figure>
+                )}
+                {activeReaction?.measuredParam && (
+                  <div className="rounded-lg border border-slate-200 bg-white p-3 text-xs text-slate-700">
+                    <strong>Результат модельного протоколу</strong>
+                    <p className="mt-1">{activeReaction.measuredParam.label}: {activeReaction.measuredParam.valueText}</p>
+                  </div>
+                )}
+
                 {/* Universal pH Scale when pH indicator used */}
                 {activeReaction?.effect === 'indicator' && (
                   <div className="bg-white border border-slate-200 rounded-lg p-3 space-y-1.5">
@@ -1336,7 +1289,7 @@ export const AgroExpeditionQuest: React.FC = () => {
                       ? 'Критичне відхилення'
                       : m.status === 'warning'
                         ? 'Потребує уваги'
-                        : 'У межах норми'}
+                        : 'У межах орієнтира'}
                   </div>
                 </div>
               ))}
@@ -1592,10 +1545,10 @@ export const AgroExpeditionQuest: React.FC = () => {
               <div className="flex flex-wrap gap-2.5 no-print">
                 <button
                   type="button"
-                  onClick={() => resetExpedition(scenarioId === 'polissia' ? 'steppe' : 'polissia')}
+                  onClick={() => resetExpedition(nextCard.id)}
                   className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-sm font-semibold rounded-lg"
                 >
-                  Перейти до іншого варіанту експедиції ({scenarioId === 'polissia' ? 'Причорномор’я' : 'Полісся'})
+                  Перейти до іншого варіанту експедиції ({nextCard.label})
                 </button>
               </div>
             </div>
