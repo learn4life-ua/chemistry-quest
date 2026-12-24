@@ -202,7 +202,7 @@ export const Station3FlameTest: React.FC<Station3Props> = ({
     );
     setFeedback({
       type: 'success',
-      text: 'Усі катіони визначено безпомилково! Заряд катіона Купруму в Cu²⁺ дорівнює 2 — це третя цифра коду.',
+      text: 'Усі катіони визначено безпомилково! Заряд катіона Купруму Cu²⁺ становить +2 (в одиницях елементарного заряду) — це третя цифра коду.',
     });
     onComplete();
   };
@@ -439,10 +439,10 @@ export const Station3FlameTest: React.FC<Station3Props> = ({
                     className="flex-1 max-w-[235px] px-3 py-2 text-sm bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:border-sky-600 focus:outline-none"
                   >
                     <option value="">Оберіть катіон...</option>
-                    <option value="Na+">Na⁺ (Натрій)</option>
-                    <option value="K+">K⁺ (Калій)</option>
-                    <option value="Ca2+">Ca²⁺ (Кальцій)</option>
-                    <option value="Cu2+">Cu²⁺ (Купрум(II))</option>
+                    <option value="Na+">Na⁺ (йон Натрію)</option>
+                    <option value="K+">K⁺ (йон Калію)</option>
+                    <option value="Ca2+">Ca²⁺ (йон Кальцію)</option>
+                    <option value="Cu2+">Cu²⁺ (йон Купруму(II))</option>
                   </select>
                 </div>
               ))}
