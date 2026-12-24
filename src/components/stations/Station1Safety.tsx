@@ -40,19 +40,19 @@ const GHS_QUESTIONS: Array<{
   description: string;
 }> = [
   {
-    reagent: 'Концентрована сульфатна кислота',
+    reagent: 'концентрована сульфатна кислота',
     formula: 'H₂SO₄ (конц.)',
     correct: 'corrosive',
     description: 'Спричиняє хімічні опіки шкіри та руйнує метали',
   },
   {
-    reagent: 'Етанол (для спиртівки)',
+    reagent: 'етанол (для спиртівки)',
     formula: 'C₂H₅OH',
     correct: 'flammable',
     description: 'Легкозаймиста рідина, випари утворюють горючі суміші',
   },
   {
-    reagent: 'Барій хлорид (для якісного аналізу)',
+    reagent: 'барій хлорид (для якісного аналізу)',
     formula: 'BaCl₂',
     correct: 'toxic',
     description: 'Розчинні солі Барію токсичні при потраплянні в організм',
