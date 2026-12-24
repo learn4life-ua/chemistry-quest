@@ -32,10 +32,10 @@ export const ECO_REAGENT_LIST: Array<{
   hint: string;
 }> = [
   { key: 'ph', formula: 'Індикатор (pH)', name: 'Універсальна смужка', hint: 'Середовище розчину' },
-  { key: 'BaCl2', formula: 'BaCl₂', name: 'Барій хлорид', hint: 'Реактив на SO₄²⁻ (і CO₃²⁻)' },
-  { key: 'AgNO3', formula: 'AgNO₃', name: 'Аргентум(I) нітрат', hint: 'Реактив на Cl⁻ (і CO₃²⁻)' },
-  { key: 'NaOH', formula: 'NaOH', name: 'Натрій гідроксид', hint: 'Реактив на Fe³⁺, Cu²⁺' },
-  { key: 'HCl', formula: 'HCl', name: 'Хлоридна кислота', hint: 'Реактив на CO₃²⁻ (газ)' },
+  { key: 'BaCl2', formula: 'BaCl₂', name: 'барій хлорид', hint: 'Реактив на SO₄²⁻ (і CO₃²⁻)' },
+  { key: 'AgNO3', formula: 'AgNO₃', name: 'аргентум(I) нітрат', hint: 'Реактив на Cl⁻ (і CO₃²⁻)' },
+  { key: 'NaOH', formula: 'NaOH', name: 'натрій гідроксид', hint: 'Реактив на Fe³⁺, Cu²⁺' },
+  { key: 'HCl', formula: 'HCl', name: 'хлоридна кислота', hint: 'Реактив на CO₃²⁻ (газ)' },
 ];
 
 export const ECO_REAGENT_LABELS: Record<EcoReagentKey, string> = {
@@ -108,7 +108,7 @@ export const ECO_SAMPLES_MODEL: Record<EcoSampleKey, EcoSampleSpec> = {
   fe_so4: {
     id: 'fe_so4',
     shortSource: 'Металообробка · Fe₂(SO₄)₃',
-    reportLabel: 'Розчин Fe₂(SO₄)₃',
+    reportLabel: 'Розчин ферум(III) сульфату Fe₂(SO₄)₃',
     baseLiquidColor: 'rgba(253, 230, 138, 0.42)',
     riskLevel: 'Високий ризик',
     equationNote:
@@ -158,7 +158,7 @@ export const ECO_SAMPLES_MODEL: Record<EcoSampleKey, EcoSampleSpec> = {
   nacl: {
     id: 'nacl',
     shortSource: 'Солевидобуток · NaCl',
-    reportLabel: 'Розчин NaCl',
+    reportLabel: 'Розчин натрій хлориду NaCl',
     baseLiquidColor: 'rgba(186, 230, 253, 0.48)',
     riskLevel: 'Помірний ризик',
     equationNote:
@@ -205,7 +205,7 @@ export const ECO_SAMPLES_MODEL: Record<EcoSampleKey, EcoSampleSpec> = {
   na2co3: {
     id: 'na2co3',
     shortSource: 'Пральний цех · Na₂CO₃',
-    reportLabel: 'Розчин Na₂CO₃',
+    reportLabel: 'Розчин натрій карбонату Na₂CO₃',
     baseLiquidColor: 'rgba(186, 230, 253, 0.48)',
     riskLevel: 'Високий ризик',
     equationNote:
@@ -255,7 +255,7 @@ export const ECO_SAMPLES_MODEL: Record<EcoSampleKey, EcoSampleSpec> = {
   cuso4: {
     id: 'cuso4',
     shortSource: 'Гальванічний цех · CuSO₄',
-    reportLabel: 'Розчин CuSO₄',
+    reportLabel: 'Розчин купрум(II) сульфату CuSO₄',
     baseLiquidColor: 'rgba(125, 211, 252, 0.62)',
     riskLevel: 'Високий ризик',
     equationNote:
