@@ -107,13 +107,13 @@ export const METALS_MODEL: Record<MetalKey, MetalSpec> = {
   Mg: {
     key: 'Mg',
     symbol: 'Mg',
-    nameUk: 'Магній',
-    reportLabel: 'Mg — Магній (активний, не амфотерний)',
+    nameUk: 'магній',
+    reportLabel: 'Mg — магній (активний, не амфотерний)',
     activityRank: 1,
     isAmphoteric: false,
     physicalSummary: 'Легкий сріблясто-білий метал (ρ = 1,74 г/см³), найактивніший серед п’яти зразків.',
     equationNote:
-      'Mg (Магній): Mg + 2H₂O → Mg(OH)₂↓ + H₂↑ (у гарячій воді, фенолфталеїн набуває рожевого забарвлення); Mg + 2HCl → MgCl₂ + H₂↑ (бурхливо); з NaOH не реагує.',
+      'Mg (магній): Mg + 2H₂O → Mg(OH)₂↓ + H₂↑ (у гарячій воді, фенолфталеїн набуває рожевого забарвлення); Mg + 2HCl → MgCl₂ + H₂↑ (бурхливо); з NaOH не реагує.',
     reactions: {
       water: {
         gas: 'slow',
@@ -160,13 +160,13 @@ export const METALS_MODEL: Record<MetalKey, MetalSpec> = {
   Al: {
     key: 'Al',
     symbol: 'Al',
-    nameUk: 'Алюміній',
-    reportLabel: 'Al — Алюміній (амфотерний, оксидна плівка)',
+    nameUk: 'алюміній',
+    reportLabel: 'Al — алюміній (амфотерний, оксидна плівка)',
     activityRank: 2,
     isAmphoteric: true,
     physicalSummary: 'Легкий сріблястий метал (ρ = 2,70 г/см³), вкритий щільною амфотерною оксидною плівкою Al₂O₃.',
     equationNote:
-      'Al (Алюміній): 2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑ (енергійно); 2Al + 6HCl → 2AlCl₃ + 3H₂↑ (після зняття плівки Al₂O₃); у CuSO₄ плівка гальмує реакцію.',
+      'Al (алюміній): 2Al + 2NaOH + 6H₂O → 2Na[Al(OH)₄] + 3H₂↑ (енергійно); 2Al + 6HCl → 2AlCl₃ + 3H₂↑ (після зняття плівки Al₂O₃); у CuSO₄ плівка гальмує реакцію.',
     reactions: {
       water: {
         gas: 'none',
@@ -214,13 +214,13 @@ export const METALS_MODEL: Record<MetalKey, MetalSpec> = {
   Zn: {
     key: 'Zn',
     symbol: 'Zn',
-    nameUk: 'Цинк',
-    reportLabel: 'Zn — Цинк (амфотерний, помірна активність)',
+    nameUk: 'цинк',
+    reportLabel: 'Zn — цинк (амфотерний, помірна активність)',
     activityRank: 3,
     isAmphoteric: true,
     physicalSummary: 'Блакитнувато-сірий метал (ρ = 7,14 г/см³), типовий амфотерний метал середньої активності.',
     equationNote:
-      'Zn (Цинк): Zn + 2HCl → ZnCl₂ + H₂↑ (одразу, помірно); Zn + 2NaOH + 2H₂O → Na₂[Zn(OH)₄] + H₂↑ (повільно); Zn + CuSO₄ → ZnSO₄ + Cu↓ (швидке знебарвлення).',
+      'Zn (цинк): Zn + 2HCl → ZnCl₂ + H₂↑ (одразу, помірно); Zn + 2NaOH + 2H₂O → Na₂[Zn(OH)₄] + H₂↑ (повільно); Zn + CuSO₄ → ZnSO₄ + Cu↓ (швидке знебарвлення).',
     reactions: {
       water: {
         gas: 'none',
@@ -267,13 +267,13 @@ export const METALS_MODEL: Record<MetalKey, MetalSpec> = {
   Fe: {
     key: 'Fe',
     symbol: 'Fe',
-    nameUk: 'Залізо',
-    reportLabel: 'Fe — Залізо (дає блідо-зелені розчини Fe²⁺)',
+    nameUk: 'залізо',
+    reportLabel: 'Fe — залізо (дає блідо-зелені розчини Fe²⁺)',
     activityRank: 4,
     isAmphoteric: false,
     physicalSummary: 'Сірий феромагнітний метал (ρ = 7,87 г/см³), у розчинах кислот і солей утворює блідо-зелені йони Fe²⁺.',
     equationNote:
-      'Fe (Залізо): Fe + 2HCl → FeCl₂ + H₂↑ (блідо-зелений розчин Fe²⁺); Fe + CuSO₄ → FeSO₄ + Cu↓ (червоний наліт міді + блідо-зелений розчин); з NaOH не реагує.',
+      'Fe (залізо): Fe + 2HCl → FeCl₂ + H₂↑ (блідо-зелений розчин Fe²⁺); Fe + CuSO₄ → FeSO₄ + Cu↓ (червоний наліт міді + блідо-зелений розчин); з NaOH не реагує.',
     reactions: {
       water: {
         gas: 'none',
@@ -320,13 +320,13 @@ export const METALS_MODEL: Record<MetalKey, MetalSpec> = {
   Cu: {
     key: 'Cu',
     symbol: 'Cu',
-    nameUk: 'Мідь',
-    reportLabel: 'Cu — Мідь (після H₂ у ряді активності)',
+    nameUk: 'мідь',
+    reportLabel: 'Cu — мідь (після H₂ у ряді активності)',
     activityRank: 5,
     isAmphoteric: false,
     physicalSummary: 'Червонувато-рожевий пластичний метал (ρ = 8,96 г/см³), стоїть правіше за водень у ряді активності.',
     equationNote:
-      'Cu (Мідь): стоїть після H₂ у ряді активності металів, тому не реагує з водою, розбавленою HCl, розчином NaOH та розчином CuSO₄.',
+      'Cu (мідь): стоїть після H₂ у ряді активності металів, тому не реагує з водою, розбавленою HCl, розчином NaOH та розчином CuSO₄.',
     reactions: {
       water: {
         gas: 'none',
@@ -379,7 +379,7 @@ export const METAL_AMPHOTERIC_QUESTION = {
     {
       id: 'amphoteric',
       label:
-        'Оксид алюмінію Al₂O₃ амфотерний: луг руйнує захисну плівку, після чого метал енергійно реагує з розчином NaOH із виділенням водню H₂↑ та утворенням Na[Al(OH)₄].',
+        'Алюміній оксид Al₂O₃ амфотерний: луг руйнує захисну плівку, після чого метал енергійно реагує з розчином NaOH із виділенням водню H₂↑ та утворенням Na[Al(OH)₄].',
       correct: true,
     },
     {
