@@ -141,8 +141,8 @@ export const AgroExpeditionQuest: React.FC = () => {
     {label:'Електропровідність насиченої ґрунтової витяжки (ECe, 25 °C)',valueText:'5,2 дСм/м; модельний результат, підтримує гіпотезу про засолення'},
     {label:'Обмінний Натрій',valueText:'Не визначено; потрібен аналіз перед рішенням щодо гіпсування'}
   ] : scenarioId === 'forest' ? [
-    {label:'Рухомий фосфор (модельний протокол)',valueText:'120 мг P₂O₅/кг (умовний орієнтир ≥100)'},
-    {label:'Обмінний калій (модельний протокол)',valueText:'150 мг K₂O/кг (умовний орієнтир ≥120)'}
+    {label:'Рухомий Фосфор (у перерахунку на P₂O₅)',valueText:'120 мг P₂O₅/кг (умовний орієнтир ≥100)'},
+    {label:'Обмінний Калій (у перерахунку на K₂O)',valueText:'150 мг K₂O/кг (умовний орієнтир ≥120)'}
   ] : [];
   const selectedCard = SCENARIO_CARDS.find(c => c.id === scenarioId)!;
   const nextCard = SCENARIO_CARDS[(SCENARIO_CARDS.findIndex(c => c.id === scenarioId) + 1) % SCENARIO_CARDS.length];
