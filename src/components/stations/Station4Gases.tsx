@@ -30,7 +30,7 @@ interface GasExperiment {
 const EXPERIMENTS: GasExperiment[] = [
   {
     key: 'co2',
-    title: 'Реактор 1: Мармур + хлоридна кислота',
+    title: 'Реактор 1: мармур + хлоридна кислота',
     reactants: 'CaCO₃ + 2HCl',
     gasFormula: 'CO₂↑',
     correctTest: 'limewater',
@@ -41,7 +41,7 @@ const EXPERIMENTS: GasExperiment[] = [
   },
   {
     key: 'h2',
-    title: 'Реактор 2: Цинк + хлоридна кислота',
+    title: 'Реактор 2: цинк + хлоридна кислота',
     reactants: 'Zn + 2HCl',
     gasFormula: 'H₂↑',
     correctTest: 'burningSplint',
@@ -52,7 +52,7 @@ const EXPERIMENTS: GasExperiment[] = [
   },
   {
     key: 'o2',
-    title: 'Реактор 3: Гідроген пероксид + каталізатор MnO₂',
+    title: 'Реактор 3: гідроген пероксид + каталізатор MnO₂',
     reactants: 'H₂O₂ (MnO₂)',
     gasFormula: 'O₂↑',
     correctTest: 'glowingSplint',
