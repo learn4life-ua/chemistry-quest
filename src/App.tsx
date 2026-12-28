@@ -195,7 +195,6 @@ export default function App() {
 
           <div className="quest-header-actions">
             <a href="#" className="quest-all-link">Усі квести</a>
-            <span data-quest-a11y-host="" />
             <HubMenu inQuest />
           </div>
         </div>
@@ -328,7 +327,7 @@ export default function App() {
             </section>
 
             {/* Full-Width 4-Metric Academic Overview Strip */}
-            <section className="quest-overview-facts grid grid-cols-2 lg:grid-cols-4 gap-4 bg-white border border-slate-200 rounded-xl p-5">
+            <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-white border border-slate-200 rounded-xl p-5">
               <div>
                 <div className="text-xs text-slate-500">Практикум для студентів коледжу</div>
                 <div className="text-base font-semibold text-slate-900 mt-1">Природничі науки (Хімія)</div>
