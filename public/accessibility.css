@@ -177,3 +177,19 @@ html.chl-a11y-ready .quest-header .quest-brand-copy :is(strong,small) { overflow
 }
 
 @media screen { html[data-chl-a11y-contrast="true"] .quest-shell [role="dialog"][aria-modal="true"] [class*="bg-[#"] {background-color:#101010!important;color:#fff!important;border-color:#fff!important;} html[data-chl-a11y-contrast="true"] .quest-shell [class~="bg-sky-50/40"] {background-color:#101010!important;color:#fff!important;} }
+
+@media screen {
+ /* Active station and diagnostic button grids also reflow at enlarged text. */
+ html[data-chl-a11y-enlarged] .quest-shell main :is(.grid.grid-cols-2,.grid.grid-cols-3,.grid.grid-cols-4):has(>button) {grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));}
+ html[data-chl-a11y-enlarged] .quest-shell main button span.whitespace-nowrap {white-space:normal;overflow-wrap:anywhere;}
+ html[data-chl-a11y-enlarged] .quest-shell main svg[aria-label] {max-inline-size:100%;}
+ /* Keep pale laboratory stages pale, but use high-contrast dark text on them.
+    Other plain pale cards can adopt the high-contrast interface colors. */
+ html[data-chl-a11y-contrast="true"] .quest-shell :is([class~="bg-[#F7F9FB]"],[class~="bg-[#F2F8FC]"]):not(:has(svg[aria-label])) {background-color:#101010!important;color:#fff!important;border-color:#fff!important;}
+ html[data-chl-a11y-contrast="true"] .quest-shell :is([class~="bg-[#F7F9FB]"],[class~="bg-[#F2F8FC]"]):has(svg[aria-label]) {background-color:#F7F9FB!important;color:#151515!important;}
+ html[data-chl-a11y-contrast="true"] .quest-shell :is([class~="bg-[#F7F9FB]"],[class~="bg-[#F2F8FC]"]):has(svg[aria-label]) :is(p,small,span,strong,div):not(svg,svg *,[style*="background-color"],[style*="background-color"] *,button,button *,.bg-white,.bg-white *,.bg-slate-50,.bg-slate-50 *,.bg-slate-100,.bg-slate-100 *,.bg-sky-50,.bg-sky-50 *,.bg-emerald-50,.bg-emerald-50 *,.bg-rose-50,.bg-rose-50 *,.bg-amber-50,.bg-amber-50 *) {color:#151515!important;}
+}
+
+@media screen { html[data-chl-a11y-contrast="true"] .quest-shell button:is(.bg-sky-50,.bg-sky-100):is(.border-sky-500,.border-sky-600,.border-sky-700) {background:#ffe466!important;color:#151515!important;} html[data-chl-a11y-contrast="true"] .quest-shell button:is(.bg-sky-50,.bg-sky-100):is(.border-sky-500,.border-sky-600,.border-sky-700) :not(svg,svg *){color:#151515!important;} }
+
+@media screen { html[data-chl-a11y-enlarged] .quest-shell main .flex.items-center.gap-4.ml-auto {flex-wrap:wrap;margin-inline-start:0;max-width:100%;gap:10px;} html[data-chl-a11y-enlarged] .quest-shell main .flex.items-center.gap-4.ml-auto > div {flex-wrap:wrap;flex:1 1 100%;gap:6px;} html[data-chl-a11y-enlarged] .quest-shell main .flex.items-center.gap-4.ml-auto > div > .tabular-nums {flex-wrap:wrap;gap:4px;} html[data-chl-a11y-enlarged] .quest-shell main .flex.items-center.gap-4.ml-auto > div > .tabular-nums > span {width:1.3em;height:1.3em;min-width:1.3em;flex:none;} }
