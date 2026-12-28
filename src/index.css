@@ -125,10 +125,10 @@
 }
 .quest-header .quest-header-inner { height: auto; min-height: 82px; gap: 24px; }
 .quest-header .quest-brand { display: inline-flex; align-items: center; gap: 12px; color: white; white-space: normal; text-align: left; }
-.quest-brand-mark { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; font-size: 28px; background: linear-gradient(135deg, #8d6cff, #42b8ff); box-shadow: inset 0 0 0 1px #ffffff3d; }
+.quest-brand-mark { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 16px; font-size:1.75rem; background: linear-gradient(135deg, #8d6cff, #42b8ff); box-shadow: inset 0 0 0 1px #ffffff3d; }
 .quest-brand-copy { display: grid; line-height: 1.2; }
-.quest-brand-copy strong { font-size: 16px; }
-.quest-brand-copy small { font-size: 12px; font-weight: 500; color: #ffffffb3; margin-top: 5px; }
+.quest-brand-copy strong { font-size:1rem; }
+.quest-brand-copy small { font-size:0.75rem; font-weight: 500; color: #ffffffb3; margin-top: 5px; }
 .quest-header nav { color: #ffffffc7; }
 .quest-header nav button { color: #ffffffcc; padding: 9px 4px; min-height: 42px; }
 .quest-header nav button:hover { color: white; border-color: #bca8ff; }
@@ -151,9 +151,9 @@
 .quest-footer-link { color: #4e31d5; font-weight: 650; }
 @media (max-width: 767px) {
   .quest-header .quest-header-inner { min-height: 72px; gap: 10px; }
-  .quest-brand-copy strong { font-size: 13px; max-width: 155px; }
-  .quest-brand-copy small { font-size: 10px; }
-  .quest-brand-mark { width: 38px; height: 38px; border-radius: 12px; font-size: 23px; }
+  .quest-brand-copy strong { font-size:0.8125rem; max-width: 155px; }
+  .quest-brand-copy small { font-size:0.625rem; }
+  .quest-brand-mark { width: 38px; height: 38px; border-radius: 12px; font-size:1.4375rem; }
   .quest-hero { padding: 22px 18px; border-radius: 22px; }
   .quest-hero .quest-hero-image { min-height: 220px; }
 }
@@ -244,8 +244,8 @@
 .agro-quest .agro-region-card { display:flex; flex-direction:column; border:1px solid #ddd6ee; background:#fff; border-radius:14px; overflow:hidden; color:#1f2937; transition:box-shadow .2s,border-color .2s; }
 .agro-region-card img { display:block; width:100%; height:112px; object-fit:cover; object-position:center 48%; }
 .agro-region-copy { display:flex; flex-direction:column; gap:3px; padding:12px; width:100%; }
-.agro-region-copy strong { font-size:14px; line-height:1.25; }
-.agro-region-copy small { font-size:12px; font-weight:400; color:#526174; line-height:1.4; }
+.agro-region-copy strong { font-size:0.875rem; line-height:1.25; }
+.agro-region-copy small { font-size:0.75rem; font-weight:400; color:#526174; line-height:1.4; }
 .agro-region-card:hover { border-color:#8b71e9; }
 .agro-quest .agro-region-card[aria-pressed="true"] { border-color:#6d4df6; box-shadow:0 0 0 2px #6d4df6; }
 .agro-reaction-photo { display:grid; grid-template-columns:100px minmax(0,1fr); align-items:center; }
@@ -279,7 +279,7 @@
 html.hub-menu-open{overflow:hidden}
 @media(prefers-reduced-motion:no-preference){.hub-menu-dialog[open]{animation:hub-menu-enter .22s ease-out}@keyframes hub-menu-enter{from{transform:translateX(100%)}to{transform:translateX(0)}}}
 .quest-code-subnav { max-width:1200px; margin:auto; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0 24px 8px; border-top:1px solid #ffffff26; }
-.quest-header .quest-code-nav { display:flex; align-items:center; gap:24px; overflow-x:auto; min-width:0; font-size:14px; font-weight:500; scrollbar-width:thin; }
+.quest-header .quest-code-nav { display:flex; align-items:center; gap:24px; overflow-x:auto; min-width:0; font-size:0.875rem; font-weight:500; scrollbar-width:thin; }
 .quest-code-action { flex:none; }
 @media(max-width:600px){
  .hub-menu-dialog{padding:1.1rem}
@@ -287,15 +287,15 @@ html.hub-menu-open{overflow:hidden}
  .quest-all-link{font-size:.75rem;padding:0 8px}
  .quest-header-actions{gap:6px}
  .quest-header .quest-brand{gap:7px}
- .quest-brand-copy strong{font-size:12px;max-width:120px}
- .quest-brand-copy small{font-size:9px}
+ .quest-brand-copy strong{font-size:0.75rem;max-width:120px}
+ .quest-brand-copy small{font-size:0.5625rem}
  .quest-code-subnav{padding:0 12px 6px;gap:7px}
- .quest-header .quest-code-nav{gap:14px;font-size:12px}
- .quest-code-action button{font-size:11px;padding:8px}
+ .quest-header .quest-code-nav{gap:14px;font-size:0.75rem}
+ .quest-code-action button{font-size:0.6875rem;padding:8px}
 }
 @media(max-width:350px){
- .quest-brand-mark{width:30px;height:30px;font-size:20px}
- .quest-brand-copy strong{font-size:11px;max-width:98px}
+ .quest-brand-mark{width:30px;height:30px;font-size:1.25rem}
+ .quest-brand-copy strong{font-size:0.6875rem;max-width:98px}
  .quest-brand-copy small{font-size:8px}
  .quest-header .quest-header-inner{gap:5px;padding-inline:8px}
  .hub-menu-trigger{padding:.4rem .45rem}
